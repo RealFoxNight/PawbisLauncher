@@ -1,6 +1,6 @@
 import { app, nativeImage, shell } from 'electron'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs'
-import { basename, dirname, join } from 'node:path'
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import type { LauncherPage, LauncherSettings } from '../shared/types'
 
 export const appId = 'com.pawbis.launcher'

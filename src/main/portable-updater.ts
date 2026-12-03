@@ -14,7 +14,7 @@ async function request(value: string, signal: AbortSignal, headers: Record<strin
  let url = new URL(value)
  for (let i=0;i<6;i++) {
   if (url.protocol !== 'https:' || !hosts.has(url.hostname)) throw new Error('Invalid update download address')
-  const response = await fetch(url, { redirect: 'manual', signal, headers: { 'User-Agent': 'GreenLauncher', ...headers } })
+  const response = await fetch(url, { redirect: 'manual', signal, headers: { 'User-Agent': 'Pawbis', ...headers } })
   if (![301,302,303,307,308].includes(response.status)) return response
   const location = response.headers.get('location');await response.body?.cancel()
   if (!location) throw new Error('Missing update redirect')
@@ -30,11 +30,11 @@ export class PortableUpdateTransport {
  constructor(private cache: string, private target: string, private helper: string, private receipt: string, private current: string, private quit:()=>void) {}
  async download(version: string, progress:(state:Partial<LauncherUpdate>)=>void, signal:AbortSignal):Promise<string[]> {
   if(!/^\d+\.\d+\.\d+$/.test(version))throw new Error('Invalid update version')
-  const base=`https://github.com/Despical/GreenLauncher/releases/download/v${version}/`
+  const base=`https://github.com/RealFoxNight/PawbisLauncher/releases/download/v${version}/`
   const metadataResponse=await request(base+'portable-update.json',signal)
   if(!metadataResponse.ok)throw Object.assign(new Error('Portable update metadata unavailable'),{code:'ERR_UPDATER_CHANNEL_FILE_NOT_FOUND'})
   const metadata=JSON.parse((await limitedBody(metadataResponse,4096,signal)).toString('utf8')) as {version:string;file:string;sha256:string;size:number;runtimeSize?:number;blockmap?:{file:string;sha256:string;size:number}}
-  if(metadata.version!==version||metadata.file!==`GreenLauncher-${version}.exe`||!/^[a-f0-9]{64}$/.test(metadata.sha256)||!Number.isSafeInteger(metadata.size)||metadata.size<1024||metadata.size>500*1024*1024)throw new Error('Invalid portable update metadata')
+  if(metadata.version!==version||metadata.file!==`Pawbis-${version}.exe`||!/^[a-f0-9]{64}$/.test(metadata.sha256)||!Number.isSafeInteger(metadata.size)||metadata.size<1024||metadata.size>500*1024*1024)throw new Error('Invalid portable update metadata')
   if (metadata.runtimeSize !== undefined && (!Number.isSafeInteger(metadata.runtimeSize) || metadata.runtimeSize < metadata.size || metadata.runtimeSize > 2 * 1024 ** 3)) throw new Error('Invalid portable runtime size')
   const runtimeSize = metadata.runtimeSize ?? metadata.size * 4
   if (metadata.blockmap && (metadata.blockmap.file !== metadata.file + '.blocks.json' || !/^[a-f0-9]{64}$/.test(metadata.blockmap.sha256) || !Number.isSafeInteger(metadata.blockmap.size) || metadata.blockmap.size < 32 || metadata.blockmap.size > 4 * 1024 ** 2)) throw new Error('Invalid portable block map metadata')
@@ -46,7 +46,7 @@ export class PortableUpdateTransport {
   try {
    const lease = diskSpace().reserve(file, metadata.size); leases.push(lease)
    leases.push(diskSpace().reserve(this.target, metadata.size))
-   const runtimeRoot = join(process.env.LOCALAPPDATA ?? dirname(this.cache), 'GreenLauncher', 'runtime')
+   const runtimeRoot = join(process.env.LOCALAPPDATA ?? dirname(this.cache), 'Pawbis', 'runtime')
    leases.push(diskSpace().reserve(runtimeRoot, runtimeSize))
    let result: {transferred: number;total: number} | undefined
    if (metadata.blockmap && existsSync(this.target)) {
@@ -78,7 +78,7 @@ export class PortableUpdateTransport {
   if(!verified||await sha256(file)!==verified.sha256)throw Object.assign(new Error('Staged update checksum mismatch'),{code:'ERR_CHECKSUM_MISMATCH'})
   if(!existsSync(this.target)||!existsSync(this.helper))throw new Error('Update helper or portable executable is missing')
   const lease = diskSpace().reserve(this.target,statSync(file).size)
-  try { diskSpace().check(join(process.env.LOCALAPPDATA ?? dirname(this.cache),'GreenLauncher','runtime'),verified.runtimeSize) }
+  try { diskSpace().check(join(process.env.LOCALAPPDATA ?? dirname(this.cache),'Pawbis','runtime'),verified.runtimeSize) }
   finally {lease.release()}
   const child=spawn(this.helper,[resolve(this.target),resolve(file),verified.sha256,resolve(this.receipt),this.current,version,String(process.pid)],{detached:true,stdio:'ignore',windowsHide:true})
   await new Promise<void>((accept,reject)=>{child.once('spawn',accept);child.once('error',reject)})

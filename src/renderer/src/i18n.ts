@@ -1,4 +1,4 @@
-import persianDictionary from './i18n-fa.json'
+import persianDictionary from './i18n-fa'
 export type Language = 'tr' | 'en' | 'de' | 'fr' | 'ru' | 'pl' | 'fa'
 
 export const languages: Array<{ code: Language; nativeName: string }> = [

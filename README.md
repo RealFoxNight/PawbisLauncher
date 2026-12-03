@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="build/icon.png" width="128" height="128" alt="Pawbis Launcher icon">
+  <img src="build/pawbis-logo.svg" width="128" height="128" alt="Pawbis Launcher icon">
 </p>
 
 <h1 align="center">Pawbis Launcher</h1>

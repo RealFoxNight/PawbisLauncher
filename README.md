@@ -20,12 +20,9 @@
   <a href="https://github.com/RealFoxNight/PawbisLauncher/download">Download</a> ·
   <a href="https://github.com/RealFoxNight/PawbisLauncher/features">Features</a> ·
   <a href="https://github.com/RealFoxNight/PawbisLauncher/changelog">Release Notes</a> ·
-  <a href="https://discord.gg/uXVU8jmtpU">Discord</a>
 </p>
 
 ---
-
-![Pawbis Launcher preview](.github/cover.png)
 
 ## Features
 

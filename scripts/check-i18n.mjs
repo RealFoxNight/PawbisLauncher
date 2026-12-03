@@ -21,7 +21,7 @@ function inspectDictionary(node) {
       if (key === null) continue
       keys.add(key)
       const values = ts.isArrayLiteralExpression(property.initializer) ? property.initializer.elements.map(literal) : []
-      if (values.length !== 5 || values.some(value => typeof value !== 'string' || !value.trim())) {
+      if (values.length !== 6 || values.some(value => typeof value !== 'string' || !value.trim())) {
         errors.push(`Incomplete translations: ${key}`)
       } else if (values.some(value => placeholders(value) !== placeholders(key))) {
         errors.push(`Translation placeholders differ: ${key}`)
@@ -96,5 +96,5 @@ if (errors.length) {
   console.error(errors.join('\n'))
   process.exitCode = 1
 } else {
-  console.log(`Checked ${used.size} translated UI strings across ${files.length} renderer components; all entries include five translations with matching placeholders.`)
+  console.log(`Checked ${used.size} translated UI strings across ${files.length} renderer components; all entries include six translations with matching placeholders.`)
 }

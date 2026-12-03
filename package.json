@@ -102,7 +102,7 @@
     ],
     "win": {
       "target": "portable",
-      "icon": "build/icon.ico"
+      "icon": "build/icon.png"
     },
     "portable": {
       "artifactName": "Pawbis.exe",

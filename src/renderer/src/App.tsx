@@ -538,7 +538,13 @@ function App() {
   const footerProfile = inProfileWorkspace ? managedProfile : profile
   const selectedVersionLabel = footerProfile ? profileVersionLabel(footerProfile).replace(/^Minecraft /, '') : '—'
   const language = settingsDraft?.language ?? 'tr'
+  const isRtl = language === 'fa'
   const t = (source: string, values?: Record<string, string | number>) => translate(language, source, values)
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.documentElement.dir = isRtl ? 'rtl' : 'ltr'
+    document.body.dir = isRtl ? 'rtl' : 'ltr'
+  }, [language, isRtl])
   useEffect(() => {
     const result = updates.checkResult?.value
     if (!result) return

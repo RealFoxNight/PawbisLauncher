@@ -1,4 +1,4 @@
-export type Language = 'tr' | 'en' | 'de' | 'fr' | 'ru' | 'pl'
+export type Language = 'tr' | 'en' | 'de' | 'fr' | 'ru' | 'pl' | 'fa'
 
 export const languages: Array<{ code: Language; nativeName: string }> = [
   { code: 'en', nativeName: 'English' },
@@ -6,10 +6,11 @@ export const languages: Array<{ code: Language; nativeName: string }> = [
   { code: 'de', nativeName: 'Deutsch' },
   { code: 'fr', nativeName: 'Français' },
   { code: 'ru', nativeName: 'Русский' },
-  { code: 'pl', nativeName: 'Polski' }
+  { code: 'pl', nativeName: 'Polski' },
+  { code: 'fa', nativeName: 'فارسی' }
 ]
 
-const dictionary: Record<string, [string, string, string, string, string]> = {
+const dictionary: Record<string, [string, string, string, string, string, string]> = {
   'İstemci JAR dosyasını değiştir': ['Replace client JAR', 'Client-JAR ersetzen', 'Remplacer le JAR du client', 'Заменить JAR клиента', 'Zastąp plik JAR klienta'],
   'İstemci JAR dosyasını seç': ['Select the client JAR file', 'Client-JAR-Datei auswählen', 'Sélectionner le fichier JAR du client', 'Выберите JAR-файл клиента', 'Wybierz plik JAR klienta'],
   'JAR dosyaları': ['JAR files', 'JAR-Dateien', 'Fichiers JAR', 'JAR-файлы', 'Pliki JAR'],
@@ -1314,7 +1315,7 @@ const dictionary: Record<string, [string, string, string, string, string]> = {
 }
 
 
-const indexes: Record<Exclude<Language, 'tr'>, number> = { en: 0, de: 1, fr: 2, ru: 3, pl: 4 }
+const indexes: Record<Exclude<Language, 'tr'>, number> = { en: 0, de: 1, fr: 2, ru: 3, pl: 4, fa: 5 }
 
 export function translate(language: Language, source: string, values?: Record<string, string | number>): string {
   const template = language === 'tr' ? source : dictionary[source]?.[indexes[language]] ?? source

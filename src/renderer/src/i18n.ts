@@ -1315,17 +1315,9 @@ const dictionary: Record<string, [string, string, string, string, string]> = {
 }
 
 
-const indexes: Record<Exclude<Language, 'tr'>, number> = { en: 0, de: 1, fr: 2, ru: 3, pl: 4, fa: 0 }
-
-const persianOverrides: Record<string, string> = {
-  'Ana Sayfa': 'صفحه اصلی', 'Sürümler': 'نسخه‌ها', 'Profillerim': 'پروفایل‌های من', 'Modlar': 'مودها', 'İndirmeler': 'دانلودها', 'Ayarlar': 'تنظیمات',
-  'Dünyalar': 'دنیاها', 'Sunucular': 'سرورها', 'Ekran görüntüleri': 'اسکرین‌شات‌ها', 'Hesaplar': 'حساب‌ها', 'Launcher tercihleri': 'تنظیمات لانچر',
-  'Arayüz dili': 'زبان رابط کاربری', 'Türkçe': 'ترکی', 'OYUN': 'بازی', 'UYGULAMA': 'برنامه', 'Başlat': 'اجرا', 'Kaydet': 'ذخیره', 'Vazgeç': 'لغو',
-  'Kapat': 'بستن', 'Sil': 'حذف', 'Ara': 'جستجو', 'Sürüm ara': 'جستجوی نسخه', 'Sonuç bulunamadı.': 'نتیجه‌ای پیدا نشد.', 'Hazır': 'آماده',
-  'Oyun profili': 'پروفایل بازی', 'Oyun çalışıyor': 'بازی در حال اجراست', 'Başlatmaya hazır': 'آماده اجرا', 'Macerana hangi profille devam edeceksin?': 'با کدام پروفایل به ماجراجویی ادامه می‌دهی؟'
-}
+const indexes: Record<Exclude<Language, 'tr' | 'fa'>, number> = { en: 0, de: 1, fr: 2, ru: 3, pl: 4 }
 
 export function translate(language: Language, source: string, values?: Record<string, string | number>): string {
-  const template = language === 'tr' ? source : language === 'fa' ? persianOverrides[source] ?? dictionary[source]?.[0] ?? source : dictionary[source]?.[indexes[language]] ?? source
+  const template = language === 'tr' || language === 'fa' ? source : dictionary[source]?.[indexes[language]] ?? source
   return template.replace(/\{(\w+)\}/g, (match, key: string) => values?.[key]?.toString() ?? match)
 }

@@ -38,16 +38,7 @@ export function configureWindows(_language: LauncherSettings['language']): void 
   const programs = join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs')
   mkdirSync(programs, { recursive: true })
   if (!shell.writeShortcutLink(join(programs, 'Pawbis.lnk'), 'create', details)) throw new Error('Windows uygulama kısayolu oluşturulamadı.')
-  // Repair only this launcher's existing pinned app shortcut; never pin new items.
-  const pinned = join(app.getPath('appData'), 'Microsoft', 'Internet Explorer', 'Quick Launch', 'User Pinned', 'TaskBar')
-  if (existsSync(pinned)) for (const file of readdirSync(pinned)) {
-    if (!/^green\s?launcher.*\.lnk$/i.test(file)) continue
-    const link = join(pinned, file)
-    try {
-      const old = shell.readShortcutLink(link)
-      if (/^pawbis(?:[-\w.]*)?\.exe$/i.test(basename(old.target)) && !/--launch-(profile|version)/.test(old.args ?? '')) shell.writeShortcutLink(link, 'update', details)
-    } catch { /* A stale pin must not prevent startup. */ }
-  }
+  // Do not create or alter pinned taskbar items; the explicit Pawbis shortcut above is sufficient.
   if (!app.setUserTasks([])) throw new Error('Windows görev çubuğu kısayolları güncellenemedi.')
 }
 

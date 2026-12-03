@@ -4,7 +4,7 @@ import ts from 'typescript'
 
 const root = new URL('..', import.meta.url)
 const sourcePath = fileURLToPath(new URL('../src/renderer/src/i18n.ts', import.meta.url))
-const outputPath = fileURLToPath(new URL('../src/renderer/src/i18n-fa.json', import.meta.url))
+const outputPath = fileURLToPath(new URL('../src/renderer/src/i18n-fa.ts', import.meta.url))
 
 function fileURLToPath(url) {
   return new URL(url).pathname.replace(/^\//, process.platform === 'win32' ? '' : '/')
@@ -34,7 +34,7 @@ function visit(node) {
 }
 visit(ast)
 
-const existing = existsSync(outputPath) ? JSON.parse(readFileSync(outputPath, 'utf8')) : {}
+const existing = existsSync(outputPath) ? JSON.parse(readFileSync(outputPath, 'utf8').replace(/^export default /, '').trim().replace(/;$/, '')) : {}
 const needed = entries.filter(([key]) => typeof existing[key] !== 'string' || !existing[key].trim())
 if (!needed.length) {
   console.log(`Persian translations are complete: ${entries.length} strings.`)
@@ -95,7 +95,7 @@ const queue = async () => {
     existing[key] = translated
     completed++
     if (completed % 25 === 0 || completed === needed.length) {
-      writeFileSync(outputPath, JSON.stringify(existing, null, 2) + '\n', 'utf8')
+      writeFileSync(outputPath, 'export default ' + JSON.stringify(existing, null, 2) + ';\n', 'utf8')
       console.log(`Translated ${completed}/${needed.length}`)
     }
   }

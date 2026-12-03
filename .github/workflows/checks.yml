@@ -28,6 +28,8 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Generate Persian translations
+        run: pnpm generate:fa
       - name: Check translations
         run: node scripts/check-i18n.mjs
       - name: Check accounts, launches, servers and worlds

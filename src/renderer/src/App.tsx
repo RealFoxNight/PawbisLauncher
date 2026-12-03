@@ -65,7 +65,7 @@ type Scope = 'all' | 'installed' | 'optifine' | 'custom'
 type ProfileDraft = Omit<LauncherProfile, 'id' | 'createdAt' | 'lastPlayed'> & { id?: string }
 type Option = { value: string; label: string; detail?: string; recent?: string; type?: VersionType; optifine?: boolean; custom?: boolean; icon?: ReactNode; detailIcon?: ReactNode }
 type SettingsTab = 'launcher' | 'java' | 'storage' | 'logs' | 'about'
-const date = (value: string, language: Language = 'tr') => new Intl.DateTimeFormat({ tr: 'tr-TR', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', ru: 'ru-RU', pl: 'pl-PL' }[language], { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(value))
+const date = (value: string, language: Language = 'tr') => new Intl.DateTimeFormat({ tr: 'tr-TR', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', ru: 'ru-RU', pl: 'pl-PL', fa: 'fa-IR' }[language], { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(value))
 const friendlyError = (error: unknown) => diagnoseError(error).message
 const formatBytes = (bytes: number) => bytes < 1024 ? `${bytes} B` : bytes < 1024 ** 2 ? `${(bytes / 1024).toFixed(1)} KB` : bytes < 1024 ** 3 ? `${(bytes / 1024 ** 2).toFixed(1)} MB` : `${(bytes / 1024 ** 3).toFixed(2)} GB`
 const relativeDate = (value: string, language: Language) => {

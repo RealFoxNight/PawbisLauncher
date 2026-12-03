@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from '
 import { basename, dirname, join } from 'node:path'
 import type { LauncherPage, LauncherSettings } from '../shared/types'
 
-export const appId = 'com.greenlauncher.desktop'
+export const appId = 'com.pawbis.launcher'
 export const executable = (): string => process.env.PORTABLE_EXECUTABLE_FILE || process.execPath
 const pages: Array<{ page: LauncherPage; label: string }> = [
   { page: 'home', label: 'Ana Sayfa' }, { page: 'gallery', label: 'Ekran görüntüleri' },
@@ -32,12 +32,12 @@ export function persistentIcon(): string {
 }
 
 export function configureWindows(_language: LauncherSettings['language']): void {
-  if (process.platform !== 'win32' || !app.isPackaged || process.env.GREEN_LAUNCHER_UPDATE_QA_ROOT) return
+  if (process.platform !== 'win32' || !app.isPackaged || process.env.PAWBIS_UPDATE_QA_ROOT) return
   const target = executable(), icon = persistentIcon()
-  const details = { target, args: '', cwd: dirname(target), description: 'Green Launcher', icon, iconIndex: 0, appUserModelId: appId }
+  const details = { target, args: '', cwd: dirname(target), description: 'Pawbis', icon, iconIndex: 0, appUserModelId: appId }
   const programs = join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs')
   mkdirSync(programs, { recursive: true })
-  if (!shell.writeShortcutLink(join(programs, 'Green Launcher.lnk'), 'create', details)) throw new Error('Windows uygulama kısayolu oluşturulamadı.')
+  if (!shell.writeShortcutLink(join(programs, 'Pawbis.lnk'), 'create', details)) throw new Error('Windows uygulama kısayolu oluşturulamadı.')
   // Repair only this launcher's existing pinned app shortcut; never pin new items.
   const pinned = join(app.getPath('appData'), 'Microsoft', 'Internet Explorer', 'Quick Launch', 'User Pinned', 'TaskBar')
   if (existsSync(pinned)) for (const file of readdirSync(pinned)) {
@@ -45,7 +45,7 @@ export function configureWindows(_language: LauncherSettings['language']): void 
     const link = join(pinned, file)
     try {
       const old = shell.readShortcutLink(link)
-      if (/^greenlauncher(?:[-\w.]*)?\.exe$/i.test(basename(old.target)) && !/--launch-(profile|version)/.test(old.args ?? '')) shell.writeShortcutLink(link, 'update', details)
+      if (/^pawbis(?:[-\w.]*)?\.exe$/i.test(basename(old.target)) && !/--launch-(profile|version)/.test(old.args ?? '')) shell.writeShortcutLink(link, 'update', details)
     } catch { /* A stale pin must not prevent startup. */ }
   }
   if (!app.setUserTasks([])) throw new Error('Windows görev çubuğu kısayolları güncellenemedi.')

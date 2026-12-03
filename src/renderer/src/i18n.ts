@@ -1319,6 +1319,6 @@ const dictionary: Record<string, [string, string, string, string, string]> = {
 const indexes: Record<Exclude<Language, 'tr' | 'fa'>, number> = { en: 0, de: 1, fr: 2, ru: 3, pl: 4 }
 
 export function translate(language: Language, source: string, values?: Record<string, string | number>): string {
-  const template = language === 'fa' ? (persianDictionary[source as keyof typeof persianDictionary] ?? source) : language === 'tr' ? source : dictionary[source]?.[indexes[language]] ?? source
+  const template = language === 'fa' ? ((persianDictionary as Record<string, string>)[source] ?? source) : language === 'tr' ? source : dictionary[source]?.[indexes[language]] ?? source
   return template.replace(/\{(\w+)\}/g, (match, key: string) => values?.[key]?.toString() ?? match)
 }

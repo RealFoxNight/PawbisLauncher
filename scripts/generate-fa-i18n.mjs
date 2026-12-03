@@ -1,14 +1,9 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
-import { join } from 'node:path'
 import ts from 'typescript'
+import { fileURLToPath } from 'node:url'
 
-const root = new URL('..', import.meta.url)
 const sourcePath = fileURLToPath(new URL('../src/renderer/src/i18n.ts', import.meta.url))
 const outputPath = fileURLToPath(new URL('../src/renderer/src/i18n-fa.ts', import.meta.url))
-
-function fileURLToPath(url) {
-  return new URL(url).pathname.replace(/^\//, process.platform === 'win32' ? '' : '/')
-}
 
 const source = readFileSync(sourcePath, 'utf8')
 const ast = ts.createSourceFile(sourcePath, source, ts.ScriptTarget.Latest, true)
@@ -101,5 +96,5 @@ const queue = async () => {
   }
 }
 await Promise.all(Array.from({ length: Math.min(concurrency, needed.length) }, queue))
-writeFileSync(outputPath, JSON.stringify(existing, null, 2) + '\n', 'utf8')
-console.log(`Generated ${entries.length} Persian translations in ${'src/renderer/src/i18n-fa.json'}.`)
+writeFileSync(outputPath, 'export default ' + JSON.stringify(existing, null, 2) + ';\n', 'utf8')
+console.log(`Generated ${entries.length} Persian translations in src/renderer/src/i18n-fa.ts.`)

@@ -7,8 +7,8 @@
 <p align="center">An independent Windows launcher for Minecraft: Java Edition, built with Electron, React and TypeScript.</p>
 
 <p align="center">
-  <a href="https://github.com/Despical/Pawbis/actions/workflows/checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/Despical/Pawbis/checks.yml?branch=main&amp;label=Build%20and%20checks" alt="Build and checks"></a>
-  <a href="https://github.com/Despical/Pawbis/releases/latest"><img src="https://img.shields.io/github/v/release/Despical/Pawbis.svg?label=Release&amp;color=62b47a&amp;cacheSeconds=300" alt="Latest Release"></a>
+  <a href="https://github.com/RealFoxNight/PawbisLauncher/actions/workflows/checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/RealFoxNight/PawbisLauncher/checks.yml?branch=main&amp;label=Build%20and%20checks" alt="Build and checks"></a>
+  <a href="https://github.com/RealFoxNight/PawbisLauncher/releases/latest"><img src="https://img.shields.io/github/v/release/Despical/Pawbis.svg?label=Release&amp;color=62b47a&amp;cacheSeconds=300" alt="Latest Release"></a>
   <img src="https://img.shields.io/badge/Platform-Windows%20x64-0078D6" alt="Windows x64">
   <img src="https://img.shields.io/badge/Languages-7-75e8dc" alt="6 Languages">
   <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6" alt="TypeScript 5.9">
@@ -64,7 +64,7 @@ The committed scripts provide packaging, translation validation and isolated CI 
 
 ## Windows distribution
 
-Install `Pawbis-Setup-<version>.exe` from [GitHub Releases](https://github.com/Despical/Pawbis/releases) once to receive future updates inside the launcher. Automatic checks run at startup and every six hours. Manual checks are in Settings > Launcher. A newer release displays its notes on the home page and an indicator in the bottom bar. Download and installation require explicit actions; installation waits until games and active operations finish. Equal, older and prerelease versions are never offered. Downloads are checksum-verified before execution, failed/cancelled downloads can be retried, and a completed cached installer is revalidated on the next download attempt. User data stays outside the install directory.
+Install `Pawbis-Setup-<version>.exe` from [GitHub Releases](https://github.com/RealFoxNight/PawbisLauncher/releases) once to receive future updates inside the launcher. Automatic checks run at startup and every six hours. Manual checks are in Settings > Launcher. A newer release displays its notes on the home page and an indicator in the bottom bar. Download and installation require explicit actions; installation waits until games and active operations finish. Equal, older and prerelease versions are never offered. Downloads are checksum-verified before execution, failed/cancelled downloads can be retried, and a completed cached installer is revalidated on the next download attempt. User data stays outside the install directory.
 
 ```powershell
 pnpm dist:setup

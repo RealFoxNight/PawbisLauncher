@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 export function prepareDataPath(appDataPath: string): string {
   const legacy = join(appDataPath, 'green-launcher')
-  const current = join(appDataPath, 'GreenLauncher')
+  const current = join(appDataPath, 'Pawbis')
 
   if (existsSync(legacy) && !existsSync(current)) {
     try { renameSync(legacy, current) } catch { /* A Windows process may hold the old directory open. */ }

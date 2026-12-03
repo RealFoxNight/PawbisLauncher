@@ -15,7 +15,7 @@ import { AccountService } from './auth'
 import { AccountSkins } from './account-skins'
 import { AccountCapes } from './account-capes'
 import { parseShortcut, shortcutArguments } from './shortcuts'
-import { appId, configureWindows, executable, navigationArgument, navigationItems, persistentIcon } from './windows-integration'
+import { appId, configureWindows, executable, navigationArgument, navigationItems, persistentIcon, persistentWindowIcon } from './windows-integration'
 import { translate } from '../renderer/src/i18n'
 import { GameService, message } from './game'
 import { publishGameLog, uploadMinecraftLog } from './game-console'
@@ -146,7 +146,7 @@ function createWindow(): void {
     minHeight: 700,
     frame: false,
     title: 'Pawbis Launcher',
-    icon: persistentIcon(),
+    icon: persistentWindowIcon(),
     backgroundColor: '#0d1117',
     show: false,
     webPreferences: {
@@ -266,7 +266,7 @@ else {
       try { configureWindows(language) } catch (error) { logs.record('Windows', error) }
       if (!tray) return
       tray.setContextMenu(Menu.buildFromTemplate([
-        { label: translate(language, "Pawbis'ı aç"), icon: nativeImage.createFromPath(persistentIcon()).resize({ width: 16, height: 16 }), click: showMainWindow },
+        { label: translate(language, "Pawbis'ı aç"), icon: nativeImage.createFromPath(persistentWindowIcon()).resize({ width: 16, height: 16 }), click: showMainWindow },
         { type: 'separator' },
         ...navigationItems.map(item => ({ label: translate(language, item.label), click: () => navigate(item.page) })),
         { type: 'separator' },
@@ -278,7 +278,7 @@ else {
       setTimeout(() => {
         if (quitting) return
         try {
-          tray = new Tray(persistentIcon())
+          tray = new Tray(persistentWindowIcon())
           tray.setToolTip('Pawbis Launcher')
           tray.on('click', showMainWindow)
           tray.on('double-click', showMainWindow)

@@ -115,13 +115,15 @@
     ],
     "win": {
       "target": "portable",
-      "icon": "build/icon.png"
+      "icon": "build/icon.ico"
     },
     "portable": {
       "artifactName": "Pawbis.exe",
       "useZip": true
     },
     "nsis": {
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "artifactName": "Pawbis-Setup-${version}.exe",

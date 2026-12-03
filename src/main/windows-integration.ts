@@ -31,6 +31,15 @@ export function persistentIcon(): string {
   return target
 }
 
+export function persistentWindowIcon(): string {
+  const source = app.isPackaged ? join(process.resourcesPath, 'icon.png') : join(app.getAppPath(), 'build/icon.png')
+  const directory = join(app.getPath('userData'), 'windows')
+  const target = join(directory, 'launcher.png')
+  mkdirSync(directory, { recursive: true })
+  if (!existsSync(target) || !readFileSync(source).equals(readFileSync(target))) copyFileSync(source, target)
+  return target
+}
+
 export function configureWindows(_language: LauncherSettings['language']): void {
   if (process.platform !== 'win32' || !app.isPackaged || process.env.PAWBIS_UPDATE_QA_ROOT) return
   const target = executable(), icon = persistentIcon()
@@ -42,4 +51,4 @@ export function configureWindows(_language: LauncherSettings['language']): void 
   if (!app.setUserTasks([])) throw new Error('Windows görev çubuğu kısayolları güncellenemedi.')
 }
 
-export function menuIcon() { return nativeImage.createFromPath(persistentIcon()).resize({ width: 16, height: 16 }) }
+export function menuIcon() { return nativeImage.createFromPath(persistentWindowIcon()).resize({ width: 16, height: 16 }) }

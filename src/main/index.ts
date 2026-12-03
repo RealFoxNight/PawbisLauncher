@@ -266,7 +266,7 @@ else {
       try { configureWindows(language) } catch (error) { logs.record('Windows', error) }
       if (!tray) return
       tray.setContextMenu(Menu.buildFromTemplate([
-        { label: translate(language, "Green Launcher'ı aç"), icon: nativeImage.createFromPath(persistentIcon()).resize({ width: 16, height: 16 }), click: showMainWindow },
+        { label: translate(language, "Pawbis'ı aç"), icon: nativeImage.createFromPath(persistentIcon()).resize({ width: 16, height: 16 }), click: showMainWindow },
         { type: 'separator' },
         ...navigationItems.map(item => ({ label: translate(language, item.label), click: () => navigate(item.page) })),
         { type: 'separator' },
@@ -323,7 +323,7 @@ else {
       })().catch(error => { shortcutLoading = false; showMainWindow(); logs.record('Kısayol', error); send('launcher:shortcutError', diagnoseError(error).message) })
     }
     const accountChangeAllowed = () => { if (downloads.pending || game.getLaunchState().preparing || modpacks.isInstalling || installingContent) throw new Error('İşlem tamamlanana kadar hesap değiştirilemez.') }
-    const updateEngine = new NsisUpdater({ provider: 'github', owner: 'Despical', repo: 'Pawbis' })
+    const updateEngine = new NsisUpdater({ provider: 'github', owner: 'RealFoxNight', repo: 'PawbisLauncher' })
     updateEngine.logger = null
     const updater = new LauncherUpdater(updateEngine, app.getVersion(), app.isPackaged && process.platform === 'win32', !!process.env.PORTABLE_EXECUTABLE_FILE,
       state => { if (state.phase === 'ready' && state.version && state.downloadedAt) downloads.recordLauncherUpdate(state.version, state.downloadedAt, state.total); send('launcher:update', { ...state, lastInstalled }) },
@@ -811,7 +811,7 @@ else {
     handle('launcher:open-external', async (url: string) => {
       const parsed = new URL(url)
       const trustedSite = ['www.curseforge.com', 'curseforge.com', 'console.curseforge.com', 'support.curseforge.com', 'www.technicpack.net', 'technicpack.net', 'modrinth.com', 'microsoft.com', 'www.microsoft.com', 'aka.ms', 'minecraft.net', 'www.minecraft.net', 'learn.microsoft.com', 'optifine.net', 'www.optifine.net'].includes(parsed.hostname)
-      const projectRepository = parsed.hostname === 'github.com' && /^\/Despical(?:\/GreenLauncher)?\/?$/.test(parsed.pathname)
+      const projectRepository = parsed.hostname === 'github.com' && /^\/RealFoxNight(?:\/PawbisLauncher)?\/?$/.test(parsed.pathname)
       const gplLicense = parsed.hostname === 'www.gnu.org' && parsed.pathname === '/licenses/gpl-3.0.html'
       const launcherSite = parsed.hostname === 'launcher.despical.dev'
       const launcherDiscord = parsed.hostname === 'discord.gg' && parsed.pathname === '/uXVU8jmtpU'

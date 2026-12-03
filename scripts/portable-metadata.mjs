@@ -7,7 +7,7 @@ import ts from 'typescript'
 writeFileSync('build/update-blocks.cjs', ts.transpileModule(readFileSync('src/main/update-blocks.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText)
 const { updateBlocks } = (await import('../build/update-blocks.cjs')).default
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version
-const file = `GreenLauncher-${version}.exe`, bytes = readFileSync(join('release', file))
+const file = `Pawbis-${version}.exe`, bytes = readFileSync(join('release', file))
 const digest = data => createHash('sha256').update(data).digest('hex')
 const blockmap = Buffer.from(JSON.stringify(await updateBlocks(resolve('release', file))) + '\n')
 function unpackedSize(path) {

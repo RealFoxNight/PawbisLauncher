@@ -10,7 +10,7 @@ import { ProfileIcon } from './ProfileIcon'
 import './analytics.css'
 
 type Picker = (value: string, options: Array<{ value: string; label: string; icon?: ReactNode }>, onChange: (id: string) => void) => ReactNode
-const locales = { tr: 'tr-TR', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', ru: 'ru-RU', pl: 'pl-PL' }
+const locales = { tr: 'tr-TR', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', ru: 'ru-RU', pl: 'pl-PL', fa: 'fa-IR' }
 const periods: AnalyticsPeriod[] = ['7d', '30d', '90d', 'all']
 interface HoverTip { source: 'chart' | 'calendar'; label: string; durationMs: number; sessions?: number; x: number; y: number; bottom: number }
 

@@ -1,5 +1,5 @@
 {
-  "name": "green-launcher",
+  "name": "pawbis",
   "version": "0.19.5",
   "private": true,
   "packageManager": "pnpm@10.28.2",
@@ -56,10 +56,10 @@
     }
   },
   "build": {
-    "appId": "com.greenlauncher.desktop",
-    "productName": "GreenLauncher",
-    "executableName": "GreenLauncher",
-    "publish": { "provider": "github", "owner": "Despical", "repo": "GreenLauncher" },
+    "appId": "com.pawbis.launcher",
+    "productName": "Pawbis",
+    "executableName": "Pawbis",
+    "publish": { "provider": "github", "owner": "RealFoxNight", "repo": "PawbisLauncher" },
     "directories": {
       "output": "release"
     },
@@ -69,7 +69,7 @@
       "!node_modules/**/*.map",
       "!node_modules/prismarine-nbt/sample/**/*"
     ],
-    "electronLanguages": ["en-US", "tr", "de", "fr", "ru", "pl"],
+    "electronLanguages": ["en-US", "tr", "de", "fr", "ru", "pl", "fa"],
     "asarUnpack": [
       "node_modules/@xmcl/**/*"
     ],
@@ -105,15 +105,15 @@
       "icon": "build/icon.ico"
     },
     "portable": {
-      "artifactName": "GreenLauncher.exe",
+      "artifactName": "Pawbis.exe",
       "useZip": true
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "GreenLauncher-Setup-${version}.exe",
+      "artifactName": "Pawbis-Setup-${version}.exe",
       "deleteAppDataOnUninstall": false,
-      "shortcutName": "Green Launcher"
+      "shortcutName": "Pawbis"
     }
   }
 }

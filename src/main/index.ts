@@ -145,7 +145,7 @@ function createWindow(): void {
     minWidth: 1080,
     minHeight: 700,
     frame: false,
-    title: 'Pawbis',
+    title: 'Pawbis Launcher',
     icon: persistentIcon(),
     backgroundColor: '#0d1117',
     show: false,
@@ -162,7 +162,7 @@ function createWindow(): void {
       appIconPath: persistentIcon(),
       appIconIndex: 0,
       relaunchCommand: app.isPackaged ? `"${shortcutTarget()}"` : `"${process.execPath}" "${app.getAppPath()}"`,
-      relaunchDisplayName: 'Pawbis'
+      relaunchDisplayName: 'Pawbis Launcher'
     })
   }
   mainWindow.once('ready-to-show', () => { if (!backgroundStartup && !shortcutLoading) finishSplash() })
@@ -279,7 +279,7 @@ else {
         if (quitting) return
         try {
           tray = new Tray(persistentIcon())
-          tray.setToolTip('Pawbis')
+          tray.setToolTip('Pawbis Launcher')
           tray.on('click', showMainWindow)
           tray.on('double-click', showMainWindow)
         } catch (error) { logs.record('Sistem tepsisi', error) }

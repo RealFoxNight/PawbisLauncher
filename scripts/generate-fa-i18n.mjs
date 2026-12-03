@@ -102,4 +102,4 @@ const queue = async () => {
 }
 await Promise.all(Array.from({ length: Math.min(concurrency, needed.length) }, queue))
 writeFileSync(outputPath, JSON.stringify(existing, null, 2) + '\n', 'utf8')
-console.log(`Generated ${entries.length} Persian translations in ${join('src', 'renderer', 'src', 'i18n-fa.json')}.`)
+console.log(`Generated ${entries.length} Persian translations in ${'src/renderer/src/i18n-fa.json'}.`)

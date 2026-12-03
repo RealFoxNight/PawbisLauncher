@@ -202,7 +202,7 @@ else {
       lastInstalled = confirmUpdate(store.dataPath, app.getVersion(), process.env.PORTABLE_EXECUTABLE_FILE || process.execPath, logs, result => downloads.recordLauncherUpdate(result.version, result.at, 0, true))
       send('launcher:update', { ...updater.get(), lastInstalled })
       if (process.env.PAWBIS_UPDATE_QA_ROOT) {
-        const timeout = Number(process.env.GREEN_LAUNCHER_UPDATE_QA_TIMEOUT_MS ?? 2000)
+        const timeout = Number(process.env.PAWBIS_UPDATE_QA_TIMEOUT_MS ?? 2000)
         setTimeout(() => app.quit(), Number.isFinite(timeout) ? Math.min(30000, Math.max(2000, timeout)) : 2000)
       }
     })
@@ -813,9 +813,8 @@ else {
       const trustedSite = ['www.curseforge.com', 'curseforge.com', 'console.curseforge.com', 'support.curseforge.com', 'www.technicpack.net', 'technicpack.net', 'modrinth.com', 'microsoft.com', 'www.microsoft.com', 'aka.ms', 'minecraft.net', 'www.minecraft.net', 'learn.microsoft.com', 'optifine.net', 'www.optifine.net'].includes(parsed.hostname)
       const projectRepository = parsed.hostname === 'github.com' && /^\/RealFoxNight(?:\/PawbisLauncher)?\/?$/.test(parsed.pathname)
       const gplLicense = parsed.hostname === 'www.gnu.org' && parsed.pathname === '/licenses/gpl-3.0.html'
-      const launcherSite = parsed.hostname === 'launcher.despical.dev'
       const launcherDiscord = parsed.hostname === 'discord.gg' && parsed.pathname === '/uXVU8jmtpU'
-      if (parsed.protocol !== 'https:' || (!trustedSite && !projectRepository && !gplLicense && !launcherSite && !launcherDiscord)) {
+      if (parsed.protocol !== 'https:' || (!trustedSite && !projectRepository && !gplLicense && !launcherDiscord)) {
         throw new Error('Bu bağlantı açılamıyor.')
       }
       await shell.openExternal(parsed.toString())

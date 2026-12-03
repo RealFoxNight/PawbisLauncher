@@ -3,7 +3,7 @@ const { join } = require('node:path')
 
 // Invoked after packaging/signing and before compiling the portable wrapper.
 module.exports = async context => {
-  const checks = ['!macro verifyGreenRuntime']
+  const checks = ['!macro verifyPawbisRuntime']
   function visit(relative = '') {
     for (const entry of readdirSync(join(context.appOutDir, relative), { withFileTypes: true })) {
       const child = join(relative, entry.name)

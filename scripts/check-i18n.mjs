@@ -12,6 +12,8 @@ const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(match => mat
 const keys = new Set()
 const errors = []
 const translations = parse(translationPath)
+const persianPath = join(rendererDirectory, 'i18n-fa.json')
+const persian = JSON.parse(readFileSync(persianPath, 'utf8'))
 
 function inspectDictionary(node) {
   if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === 'dictionary' && node.initializer && ts.isObjectLiteralExpression(node.initializer)) {
@@ -91,6 +93,10 @@ for (const path of files) {
 
 for (const [key, location] of used) {
   if (!keys.has(key)) errors.push(`Missing translation (${location}): ${key}`)
+}
+for (const key of keys) {
+  const value = persian[key]
+  if (typeof value !== 'string' || !value.trim()) errors.push(`Missing Persian translation: ${key}`)
 }
 if (errors.length) {
   console.error(errors.join('\n'))

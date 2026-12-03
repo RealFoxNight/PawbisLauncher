@@ -12,10 +12,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -27,13 +27,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build Pawbis
-        run: pnpm build
+      - name: Build Windows installer
+        run: pnpm dist:setup
 
-      - name: Upload EXE
+      - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Pawbis-Windows
           path: |
-            dist/**/*.exe
-            dist/*.exe
+            release/*.exe

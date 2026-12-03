@@ -65,7 +65,7 @@ type Scope = 'all' | 'installed' | 'optifine' | 'custom'
 type ProfileDraft = Omit<LauncherProfile, 'id' | 'createdAt' | 'lastPlayed'> & { id?: string }
 type Option = { value: string; label: string; detail?: string; recent?: string; type?: VersionType; optifine?: boolean; custom?: boolean; icon?: ReactNode; detailIcon?: ReactNode }
 type SettingsTab = 'launcher' | 'java' | 'storage' | 'logs' | 'about'
-const date = (value: string, language: Language = 'tr') => new Intl.DateTimeFormat({ tr: 'tr-TR', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', ru: 'ru-RU', pl: 'pl-PL' }[language], { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(value))
+const date = (value: string, language: Language = 'tr') => new Intl.DateTimeFormat({ tr: 'tr-TR', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', ru: 'ru-RU', pl: 'pl-PL', fa: 'fa-IR' }[language], { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(value))
 const friendlyError = (error: unknown) => diagnoseError(error).message
 const formatBytes = (bytes: number) => bytes < 1024 ? `${bytes} B` : bytes < 1024 ** 2 ? `${(bytes / 1024).toFixed(1)} KB` : bytes < 1024 ** 3 ? `${(bytes / 1024 ** 2).toFixed(1)} MB` : `${(bytes / 1024 ** 3).toFixed(2)} GB`
 const relativeDate = (value: string, language: Language) => {
@@ -92,7 +92,7 @@ function FlagIcon({ code }: { code: Language }) {
     {code === 'de' && <><rect width="32" height="22" fill="#ffce00" /><rect width="32" height="14.67" fill="#dd0000" /><rect width="32" height="7.33" fill="#111" /></>}
     {code === 'fr' && <><rect width="32" height="22" fill="#ed2939" /><rect width="21.33" height="22" fill="#fff" /><rect width="10.67" height="22" fill="#002395" /></>}
     {code === 'ru' && <><rect width="32" height="22" fill="#d52b1e" /><rect width="32" height="14.67" fill="#0039a6" /><rect width="32" height="7.33" fill="#fff" /></>}
-    {code === 'pl' && <><rect width="32" height="22" fill="#dc143c" /><rect width="32" height="11" fill="#fff" /></>}
+    {code === 'pl' && <><rect width="32" height="22" fill="#dc143c" /><rect width="32" height="11" fill="#fff" /></>} {code === 'fa' && <><rect width="32" height="22" fill="#239f40" /><rect y="7.33" width="32" height="7.34" fill="#fff" /><rect y="14.67" width="32" height="7.33" fill="#da0000" /></>}
   </svg>
 }
 
@@ -247,7 +247,7 @@ function App() {
   stateRef.current = state
   const [managedProfileId, setManagedProfileId] = useState<string | null>(null)
   const profileTabs = useRef<Record<string, Page>>(useMemo(() => {
-    try { return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem('green-launcher.profile-tabs') ?? '{}')).filter(([, page]) => profileWorkspacePages.includes(page as Page))) as Record<string, Page> } catch { return {} }
+    try { return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem('pawbis.profile-tabs') ?? '{}')).filter(([, page]) => profileWorkspacePages.includes(page as Page))) as Record<string, Page> } catch { return {} }
   }, []))
   const [isGlobalMods, setIsGlobalMods] = useState(false)
   const globalModsRef = useRef(isGlobalMods)
@@ -273,7 +273,7 @@ function App() {
       else {
         managedProfileRef.current = id; setManagedProfileId(id)
         profileTabs.current[id] = next
-        try { localStorage.setItem('green-launcher.profile-tabs', JSON.stringify(profileTabs.current)) } catch {}
+        try { localStorage.setItem('pawbis.profile-tabs', JSON.stringify(profileTabs.current)) } catch {}
       }
     }
     if (main.current) scrollPositions.current[pageRef.current] = main.current.scrollTop
@@ -749,7 +749,7 @@ function App() {
     })
   }
 
-  if (!state || !settingsDraft) return <div className="boot-screen"><img src={logo} /><span>Green Launcher</span><LoaderCircle className="spin" size={20} /></div>
+  if (!state || !settingsDraft) return <div className="boot-screen"><img src={logo} /><span>Pawbis</span><LoaderCircle className="spin" size={20} /></div>
   const updateSettings = (changes: Partial<LauncherSettings>) => setSettingsDraft({ ...settingsDraft, ...changes })
 
   const pendingDownloads = downloads?.jobs.filter(job => !['completed', 'failed'].includes(job.phase)) ?? []
@@ -757,7 +757,7 @@ function App() {
   const waiting = pendingDownloads.length - (activeDownload ? 1 : 0)
   const downloadStatus = activeDownload ? `${activeDownload.title} · ${t(activeDownload.phase === 'paused' ? 'İndirme duraklatıldı.' : activeDownload.phase === 'queued' ? 'Kuyrukta bekliyor.' : activeDownload.phase === 'downloading' ? 'İndiriliyor.' : activeDownload.phase === 'retrying' ? 'Bağlantı yeniden kuruluyor.' : activeDownload.phase === 'verifying' ? 'Doğrulanıyor.' : 'Hazırlanıyor.')} ${activeDownload.totalBytes ? `${formatBytes(activeDownload.downloadedBytes)} / ${formatBytes(activeDownload.totalBytes)}` : ''}${activeDownload.phase === 'downloading' && activeDownload.bytesPerSecond ? ` · ${formatBytes(activeDownload.bytesPerSecond)}/sn` : ''}${waiting ? ` · ${t('{count} indirme kuyrukta', { count: waiting })}` : ''}` : ''
   return <ClientIconsProvider versions={versions}><div className="app-shell">
-    <div className="titlebar"><div className="titlebar-left"><img src={logo} /> Green Launcher</div><div className="titlebar-actions"><button aria-label={t('Küçült')} onClick={() => window.launcher.windowAction('minimize')}><Minus size={16} /></button><button aria-label={t('Büyüt')} onClick={() => window.launcher.windowAction('maximize')}><Maximize2 size={13} /></button><button aria-label={t('Kapat')} className="close-window" onClick={() => window.launcher.windowAction('close')}><X size={17} /></button></div></div>
+    <div className="titlebar"><div className="titlebar-left"><img src={logo} /> Pawbis</div><div className="titlebar-actions"><button aria-label={t('Küçült')} onClick={() => window.launcher.windowAction('minimize')}><Minus size={16} /></button><button aria-label={t('Büyüt')} onClick={() => window.launcher.windowAction('maximize')}><Maximize2 size={13} /></button><button aria-label={t('Kapat')} className="close-window" onClick={() => window.launcher.windowAction('close')}><X size={17} /></button></div></div>
     <div className="app-body">
       <aside className={`sidebar ${inProfileWorkspace ? 'profile-sidebar' : ''}`}>{inProfileWorkspace && managedProfile ? <>
         <button type="button" className="profile-workspace-back" onClick={() => setPage('profiles')}><ArrowLeft size={18} />{t('Profillerim’e dön')}</button>

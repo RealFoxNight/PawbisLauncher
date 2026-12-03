@@ -1,11 +1,10 @@
 # Security Policy
 
-If you find a vulnerability in Green Launcher, report it privately rather than opening
+If you find a vulnerability in Pawbis Launcher, report it privately rather than opening
 a public issue. Only the latest stable public release is currently supported.
 
 ## Reporting a Vulnerability
 
-Use [GitHub private vulnerability reporting](https://github.com/Despical/GreenLauncher/security/advisories/new)
 or email **contact@despical.dev**.
 
 Include the affected version, a clear description, reproduction steps, expected impact

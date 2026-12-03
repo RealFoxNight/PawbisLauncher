@@ -13,7 +13,9 @@
     "preview": "electron-vite preview",
     "dist:portable": "node scripts/build_update_helper.mjs && pnpm run build && node scripts/build_portable.mjs",
     "dist:win": "pnpm dist:portable",
-    "dist:setup": "node scripts/build_update_helper.mjs && pnpm run build && electron-builder --win nsis --x64 --publish never"
+    "dist:setup": "node scripts/build_update_helper.mjs && pnpm run build && electron-builder --win nsis --x64 --publish never",
+    "generate:fa": "node scripts/generate-fa-i18n.mjs",
+    "prebuild": "pnpm generate:fa"
   },
   "dependencies": {
     "@xhayper/discord-rpc": "1.5.1",
@@ -59,7 +61,11 @@
     "appId": "com.pawbis.launcher",
     "productName": "Pawbis",
     "executableName": "Pawbis",
-    "publish": { "provider": "github", "owner": "RealFoxNight", "repo": "PawbisLauncher" },
+    "publish": {
+      "provider": "github",
+      "owner": "RealFoxNight",
+      "repo": "PawbisLauncher"
+    },
     "directories": {
       "output": "release"
     },
@@ -69,12 +75,23 @@
       "!node_modules/**/*.map",
       "!node_modules/prismarine-nbt/sample/**/*"
     ],
-    "electronLanguages": ["en-US", "tr", "de", "fr", "ru", "pl", "fa"],
+    "electronLanguages": [
+      "en-US",
+      "tr",
+      "de",
+      "fr",
+      "ru",
+      "pl",
+      "fa"
+    ],
     "asarUnpack": [
       "node_modules/@xmcl/**/*"
     ],
     "extraResources": [
-      { "from": "build/update-helper.exe", "to": "update-helper.exe" },
+      {
+        "from": "build/update-helper.exe",
+        "to": "update-helper.exe"
+      },
       {
         "from": "src/main/app-update.yml",
         "to": "app-update.yml"

@@ -160,13 +160,13 @@ try {
   const builder = join(root, 'node_modules', 'electron-builder', 'cli.js')
   const artifactName = process.env.PAWBIS_ARTIFACT_NAME
   if (artifactName && !/^[a-zA-Z0-9._-]+\.exe$/.test(artifactName)) throw new Error('Geçersiz taşınabilir dosya adı.')
-  const prepare = spawnSync(process.execPath, [builder, '--win', '--dir'], { cwd: root, stdio: 'inherit' })
+  const prepare = spawnSync(process.execPath, [builder, '--win', '--dir', '--publish', 'never'], { cwd: root, stdio: 'inherit' })
   if (prepare.error) throw prepare.error
   if (prepare.status !== 0) throw new Error('Windows runtime packaging failed.')
   const appOutDir = join(root, 'release', 'win-unpacked')
   const { default: writeManifest } = await import('./portable-manifest.cjs')
   await writeManifest({ appOutDir })
-  const argumentsForBuilder = [builder, '--win', 'portable', '--prepackaged', appOutDir, ...(artifactName ? [`--config.portable.artifactName=${artifactName}`] : [])]
+  const argumentsForBuilder = [builder, '--win', 'portable', '--prepackaged', appOutDir, '--publish', 'never', ...(artifactName ? [`--config.portable.artifactName=${artifactName}`] : [])]
   const result = spawnSync(process.execPath, argumentsForBuilder, { cwd: root, stdio: 'inherit' })
   if (result.error) throw result.error
   process.exitCode = result.status ?? 1

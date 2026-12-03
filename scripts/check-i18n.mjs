@@ -12,8 +12,8 @@ const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(match => mat
 const keys = new Set()
 const errors = []
 const translations = parse(translationPath)
-const persianPath = join(rendererDirectory, 'i18n-fa.json')
-const persian = JSON.parse(readFileSync(persianPath, 'utf8'))
+const persianPath = join(rendererDirectory, 'i18n-fa.ts')
+const persian = JSON.parse(readFileSync(persianPath, 'utf8').replace(/^export default /, '').trim().replace(/;$/, ''))
 
 function inspectDictionary(node) {
   if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === 'dictionary' && node.initializer && ts.isObjectLiteralExpression(node.initializer)) {

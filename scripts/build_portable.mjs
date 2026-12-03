@@ -31,16 +31,16 @@ for (const name of ['package.json', 'pnpm-lock.yaml', 'scripts/build_portable.mj
   runtimeHash.update(name); runtimeHash.update(readFileSync(join(root, name)))
 }
 const runtimeId = runtimeHash.digest('hex').slice(0, 24)
-const runtimeDirectory = `$LOCALAPPDATA\\GreenLauncher\\runtime\\${runtimeId}`
+const runtimeDirectory = `$LOCALAPPDATA\\Pawbis\\runtime\\${runtimeId}`
 const init = /Function \.onInit\r?\n  !ifndef SPLASH_IMAGE\r?\n    SetSilent silent\r?\n  !endif\r?\n\r?\n  !insertmacro check64BitAndSetRegView\r?\nFunctionEnd/
 if (!init.test(original)) throw new Error('electron-builder portable.nsi beklenen biçimde değil; güvenli biçimde değiştirilemedi.')
 
 // Focus a running app before NSIS extracts any files. On a cold start a tiny native
 // splash process stays visible until Electron signals that its main window is painted.
 const replacement = `Function .onInit
-  ReadEnvStr $R6 "GREEN_LAUNCHER_UPDATE_QA_ROOT"
+  ReadEnvStr $R6 "PAWBIS_UPDATE_QA_ROOT"
   StrCmp $R6 "" 0 newInstance
-  FindWindow $0 "Chrome_WidgetWin_1" "Green Launcher"
+  FindWindow $0 "Chrome_WidgetWin_1" "Pawbis Launcher"
   StrCmp $0 0 newInstance
     \${StdUtils.GetAllParameters} $R0 0
     ClearErrors
@@ -49,7 +49,7 @@ const replacement = `Function .onInit
     ClearErrors
     \${GetOptions} $R0 "--launch-version=" $R1
     IfErrors 0 forwardRequest
-    FindWindow $0 "Chrome_WidgetWin_1" "Green Launcher"
+    FindWindow $0 "Chrome_WidgetWin_1" "Pawbis Launcher"
     System::Call 'user32::ShowWindow(p r0, i 9)i .r1'
     System::Call 'user32::SetForegroundWindow(p r0)i .r1'
     forwardRequest:
@@ -92,7 +92,7 @@ const startHelper = `Section
 if (!section.test(original)) throw new Error('portable.nsi Section bulunamadı.')
 const launch = /  \$\{StdUtils\.GetAllParameters\} \$R0 0\r?\n\r?\n  !ifdef SPLASH_IMAGE/
 const passReadyFile = `  \${StdUtils.GetAllParameters} $R0 0
-  System::Call 'Kernel32::SetEnvironmentVariable(t, t)i ("GREEN_LAUNCHER_SPLASH_READY_FILE", "$R8").r0'
+  System::Call 'Kernel32::SetEnvironmentVariable(t, t)i ("PAWBIS_SPLASH_READY_FILE", "$R8").r0'
 
   !ifdef SPLASH_IMAGE`
 if (!launch.test(original)) throw new Error('portable.nsi launch bloğu bulunamadı.')
@@ -109,10 +109,10 @@ const extractionEnd = /  System::Call 'Kernel32::SetEnvironmentVariable\(t, t\)i
 const cleanup = /\tRMDir \/r \$INSTDIR\r?\nSectionEnd/
 if (!extractionStart.test(original) || !extractionEnd.test(original) || !cleanup.test(original)) throw new Error('portable.nsi runtime cache blocks changed.')
 const cachedExtraction = `  StrCpy $INSTDIR "${runtimeDirectory}"
-  ReadEnvStr $R6 "GREEN_LAUNCHER_UPDATE_QA_ROOT"
+  ReadEnvStr $R6 "PAWBIS_UPDATE_QA_ROOT"
   StrCmp $R6 "" +2
     StrCpy $INSTDIR "$R6\\runtime\\${runtimeId}"
-  System::Call 'kernel32::CreateMutexW(p 0, i 0, w "Local\\GreenLauncherRuntime-${runtimeId}")p .r0'
+  System::Call 'kernel32::CreateMutexW(p 0, i 0, w "Local\\PawbisRuntime-${runtimeId}")p .r0'
   StrCpy $runtimeMutex $0
   StrCmp $runtimeMutex 0 runtimeCacheFailed
   System::Call 'kernel32::WaitForSingleObject(p $runtimeMutex, i 120000)i .r0'
@@ -131,7 +131,7 @@ const cachedExtraction = `  StrCpy $INSTDIR "${runtimeDirectory}"
   SetOutPath $INSTDIR
   ClearErrors`
 const completeExtraction = `  IfErrors runtimeCacheFailed
-  !insertmacro verifyGreenRuntime
+  !insertmacro verifyPawbisRuntime
   ClearErrors
   FileOpen $R7 "$INSTDIR\\.complete" w
   IfErrors runtimeCacheFailed
@@ -147,18 +147,18 @@ const completeExtraction = `  IfErrors runtimeCacheFailed
   System::Call 'kernel32::CloseHandle(p $runtimeMutex)'
   FileOpen $R7 "$R8" w
   FileClose $R7
-  MessageBox MB_OK|MB_ICONSTOP "Green Launcher could not prepare its runtime. Please try again."
+  MessageBox MB_OK|MB_ICONSTOP "Pawbis Launcher could not prepare its runtime. Please try again."
   Abort
   runtimeCacheLaunch:
   System::Call 'Kernel32::SetEnvironmentVariable(t, t)i ("PORTABLE_EXECUTABLE_DIR"`
 const patched = `!include "FileFunc.nsh"\nVar runtimeMutex\n!include "${join(root, 'build', 'runtime-manifest.nsh')}"\n` + original.replace(init, replacement).replace(section, startHelper).replace(launch, passReadyFile).replace(exit, stopHelper)
   .replace(extractionStart, cachedExtraction).replace(extractionEnd, completeExtraction).replace(cleanup, '\t; Keep this completed runtime for the next launch.\nSectionEnd')
-writeFileSync(join(root, 'build', 'portable-runtime.json'), JSON.stringify({ id: runtimeId, directory: `GreenLauncher/runtime/${runtimeId}` }, null, 2))
+writeFileSync(join(root, 'build', 'portable-runtime.json'), JSON.stringify({ id: runtimeId, directory: `Pawbis/runtime/${runtimeId}` }, null, 2))
 
 writeFileSync(template, patched, 'utf8')
 try {
   const builder = join(root, 'node_modules', 'electron-builder', 'cli.js')
-  const artifactName = process.env.GREEN_LAUNCHER_ARTIFACT_NAME
+  const artifactName = process.env.PAWBIS_ARTIFACT_NAME
   if (artifactName && !/^[a-zA-Z0-9._-]+\.exe$/.test(artifactName)) throw new Error('Geçersiz taşınabilir dosya adı.')
   const prepare = spawnSync(process.execPath, [builder, '--win', '--dir'], { cwd: root, stdio: 'inherit' })
   if (prepare.error) throw prepare.error
@@ -170,7 +170,7 @@ try {
   const result = spawnSync(process.execPath, argumentsForBuilder, { cwd: root, stdio: 'inherit' })
   if (result.error) throw result.error
   process.exitCode = result.status ?? 1
-  if (result.status === 0 && artifactName === `GreenLauncher-${JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version}.exe`) {
+  if (result.status === 0 && artifactName === `Pawbis-${JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version}.exe`) {
     const metadata = spawnSync(process.execPath, ['scripts/portable-metadata.mjs'], { cwd: root, stdio: 'inherit' })
     if (metadata.status !== 0) throw new Error('Portable update metadata generation failed.')
   }

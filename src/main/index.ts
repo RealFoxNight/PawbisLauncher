@@ -52,7 +52,7 @@ import type { GameVersion, LauncherActivity, LauncherProfile, LauncherSettings, 
 let mainWindow: BrowserWindow | null = null
 let splashWindow: BrowserWindow | null = null
 let splashFinishing = false
-const nativeSplashReadyFile = process.env.GREEN_LAUNCHER_SPLASH_READY_FILE
+const nativeSplashReadyFile = process.env.PAWBIS_SPLASH_READY_FILE
 let tray: Tray | null = null
 let minimizeToTray = false
 let quitting = false
@@ -81,7 +81,7 @@ function profileShortcutIcon(profileId: string, iconPng?: string): string | unde
 }
 
 // Set the data directory before Electron starts its GPU and renderer processes.
-app.setPath('userData', prepareDataPath(process.env.GREEN_LAUNCHER_UPDATE_QA_ROOT || app.getPath('appData')))
+app.setPath('userData', prepareDataPath(process.env.PAWBIS_UPDATE_QA_ROOT || app.getPath('appData')))
 
 function send(event: string, value: unknown): void {
   if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send(event, value)
@@ -145,7 +145,7 @@ function createWindow(): void {
     minWidth: 1080,
     minHeight: 700,
     frame: false,
-    title: 'Green Launcher',
+    title: 'Pawbis',
     icon: persistentIcon(),
     backgroundColor: '#0d1117',
     show: false,
@@ -162,7 +162,7 @@ function createWindow(): void {
       appIconPath: persistentIcon(),
       appIconIndex: 0,
       relaunchCommand: app.isPackaged ? `"${shortcutTarget()}"` : `"${process.execPath}" "${app.getAppPath()}"`,
-      relaunchDisplayName: 'Green Launcher'
+      relaunchDisplayName: 'Pawbis'
     })
   }
   mainWindow.once('ready-to-show', () => { if (!backgroundStartup && !shortcutLoading) finishSplash() })
@@ -201,7 +201,7 @@ else {
     mainWindow!.once('ready-to-show', () => {
       lastInstalled = confirmUpdate(store.dataPath, app.getVersion(), process.env.PORTABLE_EXECUTABLE_FILE || process.execPath, logs, result => downloads.recordLauncherUpdate(result.version, result.at, 0, true))
       send('launcher:update', { ...updater.get(), lastInstalled })
-      if (process.env.GREEN_LAUNCHER_UPDATE_QA_ROOT) {
+      if (process.env.PAWBIS_UPDATE_QA_ROOT) {
         const timeout = Number(process.env.GREEN_LAUNCHER_UPDATE_QA_TIMEOUT_MS ?? 2000)
         setTimeout(() => app.quit(), Number.isFinite(timeout) ? Math.min(30000, Math.max(2000, timeout)) : 2000)
       }
@@ -279,7 +279,7 @@ else {
         if (quitting) return
         try {
           tray = new Tray(persistentIcon())
-          tray.setToolTip('Green Launcher')
+          tray.setToolTip('Pawbis')
           tray.on('click', showMainWindow)
           tray.on('double-click', showMainWindow)
         } catch (error) { logs.record('Sistem tepsisi', error) }
@@ -323,7 +323,7 @@ else {
       })().catch(error => { shortcutLoading = false; showMainWindow(); logs.record('Kısayol', error); send('launcher:shortcutError', diagnoseError(error).message) })
     }
     const accountChangeAllowed = () => { if (downloads.pending || game.getLaunchState().preparing || modpacks.isInstalling || installingContent) throw new Error('İşlem tamamlanana kadar hesap değiştirilemez.') }
-    const updateEngine = new NsisUpdater({ provider: 'github', owner: 'Despical', repo: 'GreenLauncher' })
+    const updateEngine = new NsisUpdater({ provider: 'github', owner: 'Despical', repo: 'Pawbis' })
     updateEngine.logger = null
     const updater = new LauncherUpdater(updateEngine, app.getVersion(), app.isPackaged && process.platform === 'win32', !!process.env.PORTABLE_EXECUTABLE_FILE,
       state => { if (state.phase === 'ready' && state.version && state.downloadedAt) downloads.recordLauncherUpdate(state.version, state.downloadedAt, state.total); send('launcher:update', { ...state, lastInstalled }) },
@@ -336,7 +336,7 @@ else {
         const bytes = size || 300 * 1024 ** 2
         const leases = []
         try {
-          leases.push(diskSpace().reserve(join(process.env.LOCALAPPDATA ?? app.getPath('temp'), 'green-launcher-updater'), bytes))
+          leases.push(diskSpace().reserve(join(process.env.LOCALAPPDATA ?? app.getPath('temp'), 'pawbis-updater'), bytes))
           diskSpace().check(process.execPath, bytes * 4)
         } finally { for (const lease of leases) lease.release() }
       },
@@ -346,7 +346,7 @@ else {
       const cleanup = setTimeout(() => void (async () => {
         cleanUpdateCache(join(store.dataPath, 'cache', 'launcher-updates'), app.getVersion())
         if (!process.env.PORTABLE_EXECUTABLE_FILE) return
-        const root = join(process.env.LOCALAPPDATA ?? '', 'GreenLauncher', 'runtime')
+        const root = join(process.env.LOCALAPPDATA ?? '', 'Pawbis', 'runtime')
         const current = dirname(process.execPath)
         if (!process.env.LOCALAPPDATA || resolve(dirname(current)).toLowerCase() !== resolve(root).toLowerCase()) return
         const removed = cleanOldRuntimes(root, current, await activeLauncherPaths())
@@ -462,7 +462,7 @@ else {
     handle('launcher:export-profile', async (id: string) => {
       const profile = store.get().profiles.find(item => item.id === id)
       if (!profile) throw new Error('Profil bulunamadı.')
-      const selection = await dialog.showSaveDialog(mainWindow!, { title: 'Profili dışa aktar', defaultPath: `${profile.name.replace(/[<>:"/\\|?*]/g, '_')}.glprofile`, filters: [{ name: 'Green Launcher profil paketi', extensions: ['glprofile'] }] })
+      const selection = await dialog.showSaveDialog(mainWindow!, { title: 'Profili dışa aktar', defaultPath: `${profile.name.replace(/[<>:"/\\|?*]/g, '_')}.glprofile`, filters: [{ name: 'Pawbis profile package', extensions: ['glprofile'] }] })
       if (selection.canceled || !selection.filePath) return null
       return queue('Profil dışa aktarma', () => profilePackages.export(id, selection.filePath!), id)
     })
@@ -484,7 +484,7 @@ else {
         else await modrinth.install(id, mod.versionId, true)
       }
       const profile = store.get().profiles.find(item => item.id === id)!
-      const manifest = join(store.profilePath(id), 'green-launcher-pack.json')
+      const manifest = join(store.profilePath(id), 'pawbis-pack.json')
       if (existsSync(manifest)) {
         const pack = JSON.parse(readFileSync(manifest, 'utf8')) as { integrity?: Array<{ path: string; hashes: FileHashes; downloads: string[] }> }
         if (Array.isArray(pack.integrity)) for (const file of pack.integrity) await downloadVerified(file.downloads, file.hashes, safePath(store.gamePath(profile), file.path), join(store.dataPath, 'cache', 'modrinth-files'))
@@ -742,7 +742,7 @@ else {
       const account = store.get().accounts.find(item => item.id === profile.accountId)
       if (!account) throw new Error('Önce bir hesap seçin.')
       const safeName = `${account.name} - ${profile.name}`.replace(/[<>:"/\\|?*\x00-\x1f]/g, '').replace(/[. ]+$/g, '').trim().slice(0, 50) || 'Profil'
-      const path = join(app.getPath('desktop'), `Green Launcher - ${safeName} (${profile.id.slice(0, 8)}).lnk`)
+      const path = join(app.getPath('desktop'), `Pawbis - ${safeName} (${profile.id.slice(0, 8)}).lnk`)
       const success = shell.writeShortcutLink(path, 'create', {
         target: shortcutTarget(),
         args: shortcutArguments(account.id, profile.id),
@@ -750,7 +750,7 @@ else {
         description: `${account.name} · ${profile.name} profiliyle Minecraft'ı başlat`,
         icon: profileShortcutIcon(profile.id, iconPng) ?? shortcutIcon(),
         iconIndex: 0,
-        appUserModelId: 'com.greenlauncher.desktop'
+        appUserModelId: 'com.pawbis.launcher'
       })
       if (!success) throw new Error('Masaüstü kısayolu oluşturulamadı.')
       return path
@@ -761,7 +761,7 @@ else {
       const current = store.get()
       const account = current.accounts.find(item => item.id === current.selectedAccountId)
       if (!account) throw new Error('Önce bir hesap seçin.')
-      const path = join(app.getPath('desktop'), `Green Launcher - ${account.name} - Minecraft ${versionId}.lnk`)
+      const path = join(app.getPath('desktop'), `Pawbis - ${account.name} - Minecraft ${versionId}.lnk`)
       const success = shell.writeShortcutLink(path, 'create', {
         target: shortcutTarget(),
         args: shortcutArguments(account.id, null, versionId),
@@ -769,7 +769,7 @@ else {
         description: `${account.name} · Minecraft ${versionId}`,
         icon: shortcutIcon(),
         iconIndex: 0,
-        appUserModelId: 'com.greenlauncher.desktop'
+        appUserModelId: 'com.pawbis.launcher'
       })
       if (!success) throw new Error('Masaüstü kısayolu oluşturulamadı.')
       return path
@@ -828,7 +828,7 @@ else {
     })
     app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow() })
   }).catch(error => {
-    dialog.showErrorBox('Green Launcher', message(error))
+    dialog.showErrorBox('Pawbis', message(error))
     app.quit()
   })
 }

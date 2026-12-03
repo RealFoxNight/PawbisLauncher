@@ -59,7 +59,7 @@
   },
   "build": {
     "appId": "com.pawbis.launcher",
-    "productName": "Pawbis",
+    "productName": "Pawbis Launcher",
     "executableName": "Pawbis",
     "publish": {
       "provider": "github",

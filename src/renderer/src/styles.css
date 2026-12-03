@@ -1235,14 +1235,3 @@ body .empty-state, body .library-empty, body .profile-empty, body .account-page-
 .modal-actions { justify-content: flex-end; }
 /* Stop decorative work while another app or the game has focus. */
 body.launcher-backgrounded *, body.launcher-backgrounded *::before, body.launcher-backgrounded *::after { animation-play-state: paused !important; }
-
-/* Pawbis RTL support */
-html[dir="rtl"] .side-nav button,
-html[dir="rtl"] .account-tile,
-html[dir="rtl"] .launch-field > label,
-html[dir="rtl"] .language-menu button,
-html[dir="rtl"] .dropdown-option-copy { text-align: right; }
-html[dir="rtl"] .sidebar { border-right: 0; border-left: 1px solid var(--border-soft); }
-html[dir="rtl"] .side-nav button.active { box-shadow: inset -3px 0 0 var(--grass); }
-html[dir="rtl"] .hero-content { text-align: right; }
-html[dir="rtl"] .hero-actions { flex-direction: row-reverse; justify-content: flex-start; }

@@ -8,9 +8,9 @@
 
 <p align="center">
   <a href="https://github.com/RealFoxNight/PawbisLauncher/actions/workflows/checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/RealFoxNight/PawbisLauncher/checks.yml?branch=main&amp;label=Build%20and%20checks" alt="Build and checks"></a>
-  <a href="https://github.com/RealFoxNight/PawbisLauncher/releases/latest"><img src="https://img.shields.io/github/v/release/Despical/Pawbis.svg?label=Release&amp;color=62b47a&amp;cacheSeconds=300" alt="Latest Release"></a>
+  <a href="https://github.com/RealFoxNight/PawbisLauncher/releases/latest"><img src="https://img.shields.io/github/v/release/RealFoxNight/PawbisLauncher.svg?label=Release&amp;color=62b47a&amp;cacheSeconds=300" alt="Latest Release"></a>
   <img src="https://img.shields.io/badge/Platform-Windows%20x64-0078D6" alt="Windows x64">
-  <img src="https://img.shields.io/badge/Languages-7-75e8dc" alt="6 Languages">
+  <img src="https://img.shields.io/badge/Languages-7-75e8dc" alt="7 Languages">
   <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6" alt="TypeScript 5.9">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="GPLv3 License"></a>
 </p>

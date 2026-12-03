@@ -68,7 +68,7 @@ export interface OfflineStatus { accountReady: boolean; versionReady: boolean }
 export interface HeroBackground { id: string; name: string; enabled: boolean }
 
 export interface LauncherSettings {
-  language: 'tr' | 'en' | 'de' | 'fr' | 'ru' | 'pl'
+  language: 'tr' | 'en' | 'de' | 'fr' | 'ru' | 'pl' | 'fa'
   javaPath: string
   memoryMb: number
   width: number

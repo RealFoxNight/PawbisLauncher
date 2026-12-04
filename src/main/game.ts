@@ -553,7 +553,7 @@ export class GameService {
       .find(item => {
         try {
           const file = decodeURIComponent(item.file)
-          return /^OptiFine_[a-zA-Z0-9._-]+\\.jar$/i.test(file) && file.startsWith(`OptiFine_${baseId}_`)
+          return /^OptiFine_[a-zA-Z0-9._-]+\.jar$/i.test(file) && file.startsWith(`OptiFine_${baseId}_`)
         } catch { return false }
       })
     if (!mirrorHref) throw new Error(`برای Minecraft ${baseId} لینک رسمی دانلود OptiFine پیدا نشد.`)
@@ -566,7 +566,7 @@ export class GameService {
     })
     if (!mirror.ok) throw new Error(`لینک دانلود OptiFine پاسخ ${mirror.status} داد.`)
     const mirrorHtml = await mirror.text()
-    const downloadMatch = /href=['"]((?:https?:\\/\\/optifine\\.net\\/)?downloadx\?f=[^'"&]+\\.jar&(?:amp;)?x=[^'"&]+)['"]/i.exec(mirrorHtml)
+    const downloadMatch = /href=['"]((?:https?:\\/\\/optifine\.net\/)?downloadx\?f=[^'"&]+\\.jar&(?:amp;)?x=[^'"&]+)['"]/i.exec(mirrorHtml)
     if (!downloadMatch) throw new Error('لینک نهایی دانلود OptiFine پیدا نشد.')
     const downloadUrl = downloadMatch[1].startsWith('http')
       ? downloadMatch[1].replaceAll('&amp;', '&')

@@ -534,45 +534,77 @@ export class GameService {
   }
 
   private async officialOptifineInstaller(baseId: string): Promise<string> {
-    if (!versionIdPattern.test(baseId)) throw new Error('Geçersiz sürüm kimliği.')
-    const page = await fetch('https://optifine.net/downloads?lang=en', { signal: AbortSignal.timeout(20000) })
+    if (!versionIdPattern.test(baseId)) throw new Error('Geçersiz Minecraft sürümü.')
+    const page = await fetch('https://optifine.net/downloads?lang=en', {
+      signal: AbortSignal.timeout(20000),
+      headers: { 'User-Agent': 'Pawbis Launcher/0.19.6' }
+    })
     if (!page.ok) throw new Error('OptiFine sürüm listesi alınamadı.')
     const html = await page.text()
-    const heading = new RegExp(`<h2>\\s*Minecraft ${baseId.replaceAll('.', '\\.') }\\s*<\\/h2>`, 'i')
+    const heading = new RegExp(
+      `<h2>\\s*Minecraft ${baseId.replaceAll('.', '\\\\.') }\\s*</h2>`,
+      'i'
+    )
     const match = heading.exec(html)
-    if (!match) throw new Error(`${baseId} için resmî OptiFine sürümü bulunamadı.`)
+    if (!match) throw new Error(`برای Minecraft ${baseId} نسخه OptiFine در سایت رسمی پیدا نشد.`)
     const section = html.slice(match.index + match[0].length).split(/<h2>/i)[0]
-    const file = /class=['"]colMirror['"][^>]*>\s*<a[^>]+href=['"][^'"]*adloadx\?f=([^'"&]+\.jar)/i.exec(section)?.[1]
-    if (!file || !/^(preview_)?OptiFine_[a-zA-Z0-9._-]+\.jar$/.test(file) || !file.startsWith(`OptiFine_${baseId}_`) && !file.startsWith(`preview_OptiFine_${baseId}_`)) throw new Error(`${baseId} için resmî OptiFine indirmesi bulunamadı.`)
-    const mirror = await fetch(`https://optifine.net/adloadx?f=${encodeURIComponent(file)}`, { signal: AbortSignal.timeout(20000) })
-    if (!mirror.ok) throw new Error('OptiFine indirme bağlantısı alınamadı.')
-    const link = /href=['"](downloadx\?f=([^'"&]+\.jar)&(?:amp;)?x=([a-fA-F0-9]+))['"]/i.exec(await mirror.text())
-    if (!link || link[2] !== file) throw new Error('OptiFine indirme bağlantısı doğrulanamadı.')
-    const destination = join(this.store.dataPath, 'optifine', file)
+    const mirrorHref = [...section.matchAll(/href=['"]([^'"]*adloadx\\?f=([^'"&]+\\.jar)[^'"]*)['"]/gi)]
+      .map(item => ({ href: item[1], file: item[2] }))
+      .find(item => {
+        try {
+          const file = decodeURIComponent(item.file)
+          return /^OptiFine_[a-zA-Z0-9._-]+\\.jar$/i.test(file) && file.startsWith(`OptiFine_${baseId}_`)
+        } catch { return false }
+      })
+    if (!mirrorHref) throw new Error(`برای Minecraft ${baseId} لینک رسمی دانلود OptiFine پیدا نشد.`)
+    const mirrorUrl = mirrorHref.href.startsWith('http')
+      ? mirrorHref.href.replaceAll('&amp;', '&')
+      : `https://optifine.net/${mirrorHref.href.replace(/^\\//, '').replaceAll('&amp;', '&')}`
+    const mirror = await fetch(mirrorUrl, {
+      signal: AbortSignal.timeout(20000),
+      headers: { 'User-Agent': 'Pawbis Launcher/0.19.6' }
+    })
+    if (!mirror.ok) throw new Error(`لینک دانلود OptiFine پاسخ ${mirror.status} داد.`)
+    const mirrorHtml = await mirror.text()
+    const downloadMatch = /href=['"]((?:https?:\\/\\/optifine\\.net\\/)?downloadx\\?f=[^'"&]+\\.jar&(?:amp;)?x=[^'"&]+)['"]/i.exec(mirrorHtml)
+    if (!downloadMatch) throw new Error('لینک نهایی دانلود OptiFine پیدا نشد.')
+    const downloadUrl = downloadMatch[1].startsWith('http')
+      ? downloadMatch[1].replaceAll('&amp;', '&')
+      : `https://optifine.net/${downloadMatch[1].replace(/^\\//, '').replaceAll('&amp;', '&')}`
+    const destination = join(this.store.dataPath, 'optifine', basename(decodeURIComponent(mirrorHref.file)))
     const manager = getDownloadManager()
     if (manager) {
-      const runtime = manager.runtime()
-      await manager.download({ urls: [`https://optifine.net/${link[1].replaceAll('&amp;', '&')}`], destination, maxBytes: 50_000_000, replace: true, validate: async path => statSync(path).size >= 100_000 && await runtime.validate(path, 'zip'), request: async (url, headers, signal) => {
-        const response = await fetch(url, { headers, signal })
-        if (response.ok && !response.headers.get('content-type')?.includes('java-archive')) { await response.body?.cancel(); throw new Error('OptiFine dosyası indirilemedi.') }
-        return response
-      } })
+      await manager.download({
+        urls: [downloadUrl],
+        destination,
+        maxBytes: 50_000_000,
+        replace: true,
+        validate: async path => {
+          const info = statSync(path)
+          if (info.size < 100_000 || info.size > 50_000_000) return false
+          const header = Buffer.alloc(2)
+          const handle = await open(path, 'r')
+          try { await handle.read(header, 0, 2, 0) } finally { await handle.close() }
+          return header.toString('latin1') === 'PK'
+        },
+        request: async (url, headers, signal) => fetch(url, {
+          headers: { ...headers, 'User-Agent': 'Pawbis Launcher/0.19.6' },
+          signal
+        })
+      })
     } else {
-      const download = await fetch(`https://optifine.net/${link[1].replaceAll('&amp;', '&')}`, { signal: AbortSignal.timeout(120000) })
-      if (!download.ok || !download.headers.get('content-type')?.includes('java-archive')) throw new Error('OptiFine dosyası indirilemedi.')
+      const download = await fetch(downloadUrl, {
+        signal: AbortSignal.timeout(120000),
+        headers: { 'User-Agent': 'Pawbis Launcher/0.19.6' }
+      })
+      if (!download.ok) throw new Error(`دانلود OptiFine با خطای HTTP ${download.status} شکست خورد.`)
       const bytes = Buffer.from(await download.arrayBuffer())
-      if (bytes.length < 100_000 || bytes.length > 50_000_000 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) throw new Error('OptiFine dosyası doğrulanamadı.')
+      if (bytes.length < 100_000 || bytes.length > 50_000_000 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) throw new Error('فایل دریافت‌شده OptiFine یک JAR معتبر نیست.')
       diskSpace().check(destination, bytes.length)
-      mkdirSync(dirname(destination), { recursive: true }); writeFileSync(destination, bytes)
+      mkdirSync(dirname(destination), { recursive: true })
+      writeFileSync(destination, bytes)
     }
     return destination
-  }
-
-  async installOptifine(baseId: string): Promise<string> {
-    this.status({ kind: 'installing', label: 'OptiFine indiriliyor', detail: `${baseId} resmî siteden alınıyor`, progress: 5 })
-    const installer = await this.officialOptifineInstaller(baseId)
-    try { return await this.installOptifineJar(baseId, installer) }
-    finally { try { unlinkSync(installer) } catch { /* A failed cleanup must not hide the installation result. */ } }
   }
 
   private async installOptifineJar(baseId: string, installer: string): Promise<string> {

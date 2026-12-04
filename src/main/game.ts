@@ -547,8 +547,8 @@ export class GameService {
     )
     const match = heading.exec(html)
     if (!match) throw new Error(`برای Minecraft ${baseId} نسخه OptiFine در سایت رسمی پیدا نشد.`)
-    const section = html.slice(match.index + match[0].length).split(/<h2>/i)[0]
-    const mirrorHref = [...section.matchAll(/href=['"]([^'"]*adloadx\\?f=([^'"&]+\\.jar)[^'"]*)['"]/gi)]
+    const section = html.slice(match.index + match[0].length).split(/<h2\b/i)[0]
+    const mirrorHref = [...section.matchAll(/href=['"]([^'"]*adloadx\?f=([^'"&]+\\.jar)[^'"]*)['"]/gi)]
       .map(item => ({ href: item[1], file: item[2] }))
       .find(item => {
         try {
@@ -566,7 +566,7 @@ export class GameService {
     })
     if (!mirror.ok) throw new Error(`لینک دانلود OptiFine پاسخ ${mirror.status} داد.`)
     const mirrorHtml = await mirror.text()
-    const downloadMatch = /href=['"]((?:https?:\\/\\/optifine\\.net\\/)?downloadx\\?f=[^'"&]+\\.jar&(?:amp;)?x=[^'"&]+)['"]/i.exec(mirrorHtml)
+    const downloadMatch = /href=['"]((?:https?:\\/\\/optifine\\.net\\/)?downloadx\?f=[^'"&]+\\.jar&(?:amp;)?x=[^'"&]+)['"]/i.exec(mirrorHtml)
     if (!downloadMatch) throw new Error('لینک نهایی دانلود OptiFine پیدا نشد.')
     const downloadUrl = downloadMatch[1].startsWith('http')
       ? downloadMatch[1].replaceAll('&amp;', '&')

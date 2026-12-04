@@ -4,7 +4,7 @@ import { app, BrowserWindow, screen, shell } from 'electron'
 import { cpus, freemem, totalmem, platform, release, arch } from 'node:os'
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { createHash, randomUUID } from 'node:crypto'
-import { dirname, extname, join, relative, resolve, sep } from 'node:path'
+import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path'
 import { copyFile, open, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { LibraryInfo, MinecraftFolder, Version, launch, type ResolvedVersion } from '@xmcl/core'
 import { normalizeServerAddress, serverLaunchMode, serverLaunchOptions } from '../shared/server-launch'
@@ -605,6 +605,20 @@ export class GameService {
       writeFileSync(destination, bytes)
     }
     return destination
+  }
+
+  async installOptifine(baseId: string): Promise<string> {
+    if (this.busy || this.running) throw new Error('بازی یا نصب دیگری در حال اجراست.')
+    if (!versionIdPattern.test(baseId)) throw new Error('نسخه Minecraft نامعتبر است.')
+    this.busy = true
+    try {
+      this.status({ kind: 'installing', label: 'دانلود OptiFine', detail: baseId, progress: 5 })
+      const installer = await this.officialOptifineInstaller(baseId)
+      return await this.installOptifineJar(baseId, installer)
+    } finally {
+      this.busy = false
+      this.finishWindowLifecycle()
+    }
   }
 
   private async installOptifineJar(baseId: string, installer: string): Promise<string> {

@@ -559,18 +559,18 @@ export class GameService {
     if (!mirrorHref) throw new Error(`برای Minecraft ${baseId} لینک رسمی دانلود OptiFine پیدا نشد.`)
     const mirrorUrl = mirrorHref.href.startsWith('http')
       ? mirrorHref.href.replaceAll('&amp;', '&')
-      : `https://optifine.net/${mirrorHref.href.replace(/^\\//, '').replaceAll('&amp;', '&')}`
+      : `https://optifine.net/${mirrorHref.href.replace(/^\//, '').replaceAll('&amp;', '&')}`
     const mirror = await fetch(mirrorUrl, {
       signal: AbortSignal.timeout(20000),
       headers: { 'User-Agent': 'Pawbis Launcher/0.19.6' }
     })
     if (!mirror.ok) throw new Error(`لینک دانلود OptiFine پاسخ ${mirror.status} داد.`)
     const mirrorHtml = await mirror.text()
-    const downloadMatch = /href=['"]((?:https?:\\/\\/optifine\.net\/)?downloadx\?f=[^'"&]+\\.jar&(?:amp;)?x=[^'"&]+)['"]/i.exec(mirrorHtml)
+    const downloadMatch = /href=['"]((?:https?:\/\/optifine\.net\/)?downloadx\?f=[^'"&]+\.jar&(?:amp;)?x=[^'"&]+)['"]/i.exec(mirrorHtml)
     if (!downloadMatch) throw new Error('لینک نهایی دانلود OptiFine پیدا نشد.')
     const downloadUrl = downloadMatch[1].startsWith('http')
       ? downloadMatch[1].replaceAll('&amp;', '&')
-      : `https://optifine.net/${downloadMatch[1].replace(/^\\//, '').replaceAll('&amp;', '&')}`
+      : `https://optifine.net/${downloadMatch[1].replace(/^\//, '').replaceAll('&amp;', '&')}`
     const destination = join(this.store.dataPath, 'optifine', basename(decodeURIComponent(mirrorHref.file)))
     const manager = getDownloadManager()
     if (manager) {

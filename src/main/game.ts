@@ -247,8 +247,7 @@ export class GameService {
     const official = this.versionCache.map(version => ({
       id: version.id,
       type: version.type as GameVersion['type'],
-      releaseTime: version.releaseTime,
-      url: version.url,
+      releaseTime: version.releaseTime,      url: version.url,
       installed: local.vanilla.has(version.id),
       custom: local.vanilla.get(version.id)?.custom === true,
       installedFrom: local.vanilla.get(version.id)?.source,
@@ -497,8 +496,7 @@ export class GameService {
     return installed.path
   }
 
-  async javaRuntimes(): Promise<JavaRuntimeInfo[]> {
-    const candidates = new Set<string>()
+  async javaRuntimes(): Promise<JavaRuntimeInfo[]> {    const candidates = new Set<string>()
     const selected = this.store.get().settings.javaPath
     if (selected) candidates.add(selected)
     for (const profile of this.store.allProfiles()) if (profile.javaPath) candidates.add(profile.javaPath)
@@ -541,14 +539,15 @@ export class GameService {
     })
     if (!page.ok) throw new Error('OptiFine sürüm listesi alınamadı.')
     const html = await page.text()
+    const escapedBaseId = baseId.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&')
     const heading = new RegExp(
-      `<h2>\\s*Minecraft ${baseId.replaceAll('.', '\\\\.') }\\s*</h2>`,
+      `<h2>\\s*Minecraft ${escapedBaseId}\\s*</h2>`,
       'i'
     )
     const match = heading.exec(html)
     if (!match) throw new Error(`برای Minecraft ${baseId} نسخه OptiFine در سایت رسمی پیدا نشد.`)
     const section = html.slice(match.index + match[0].length).split(/<h2\b/i)[0]
-    const mirrorHref = [...section.matchAll(/href=['"]([^'"]*adloadx\?f=([^'"&]+\\.jar)[^'"]*)['"]/gi)]
+    const mirrorHref = [...section.matchAll(/href=['"]([^'"]*adloadx\?f=([^'"&]+\.jar)[^'"]*)['"]/gi)]
       .map(item => ({ href: item[1], file: item[2] }))
       .find(item => {
         try {
@@ -747,8 +746,7 @@ export class GameService {
         launcherName: 'Green Launcher',
         launcherBrand: 'GreenLauncher',
         ...memory,
-        resolution: { ...windowSize, fullscreen: profile.fullscreen === true },
-        ...(worldId !== undefined ? { quickPlaySingleplayer: worldId } : serverLaunchOptions(version.minecraftVersion || profile.versionId, serverAddress)),
+        resolution: { ...windowSize, fullscreen: profile.fullscreen === true },        ...(worldId !== undefined ? { quickPlaySingleplayer: worldId } : serverLaunchOptions(version.minecraftVersion || profile.versionId, serverAddress)),
         extraJVMArgs,
         extraExecOption: { detached: state.settings.exitOnLaunch === true, windowsHide: true, ...(state.settings.exitOnLaunch ? { stdio: 'ignore' as const } : {}) }
       })

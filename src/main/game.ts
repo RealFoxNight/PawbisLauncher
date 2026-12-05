@@ -247,8 +247,7 @@ export class GameService {
     const official = this.versionCache.map(version => ({
       id: version.id,
       type: version.type as GameVersion['type'],
-      releaseTime: version.releaseTime,      url: version.url,
-      installed: local.vanilla.has(version.id),
+      releaseTime: version.releaseTime,      url: version.url,      installed: local.vanilla.has(version.id),
       custom: local.vanilla.get(version.id)?.custom === true,
       installedFrom: local.vanilla.get(version.id)?.source,
       optifineAvailable: this.optifineCatalog.has(version.id),
@@ -497,8 +496,7 @@ export class GameService {
   }
 
   async javaRuntimes(): Promise<JavaRuntimeInfo[]> {    const candidates = new Set<string>()
-    const selected = this.store.get().settings.javaPath
-    if (selected) candidates.add(selected)
+    const selected = this.store.get().settings.javaPath    if (selected) candidates.add(selected)
     for (const profile of this.store.allProfiles()) if (profile.javaPath) candidates.add(profile.javaPath)
     for (const path of await getPotentialJavaLocations()) candidates.add(path)
     const javaRoot = join(this.store.dataPath, 'java')
@@ -539,7 +537,7 @@ export class GameService {
     })
     if (!page.ok) throw new Error('OptiFine sürüm listesi alınamadı.')
     const html = await page.text()
-    const escapedBaseId = baseId.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&')
+    const escapedBaseId = baseId.replaceAll('.', '\\.')
     const heading = new RegExp(
       `<h2>\\s*Minecraft ${escapedBaseId}\\s*</h2>`,
       'i'
@@ -747,8 +745,7 @@ export class GameService {
         launcherBrand: 'GreenLauncher',
         ...memory,
         resolution: { ...windowSize, fullscreen: profile.fullscreen === true },        ...(worldId !== undefined ? { quickPlaySingleplayer: worldId } : serverLaunchOptions(version.minecraftVersion || profile.versionId, serverAddress)),
-        extraJVMArgs,
-        extraExecOption: { detached: state.settings.exitOnLaunch === true, windowsHide: true, ...(state.settings.exitOnLaunch ? { stdio: 'ignore' as const } : {}) }
+        extraJVMArgs,        extraExecOption: { detached: state.settings.exitOnLaunch === true, windowsHide: true, ...(state.settings.exitOnLaunch ? { stdio: 'ignore' as const } : {}) }
       })
       if (!process.pid) throw new Error('Oyun işlemi başlatılamadı.')
       if (process.exitCode !== null || process.signalCode !== null) throw new Error(`Oyun başlatılırken kapandı (${process.exitCode ?? process.signalCode}).`)

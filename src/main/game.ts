@@ -247,8 +247,7 @@ export class GameService {
     const official = this.versionCache.map(version => ({
       id: version.id,
       type: version.type as GameVersion['type'],
-      releaseTime: version.releaseTime,      url: version.url,      installed: local.vanilla.has(version.id),
-      custom: local.vanilla.get(version.id)?.custom === true,
+      releaseTime: version.releaseTime,      url: version.url,      installed: local.vanilla.has(version.id),      custom: local.vanilla.get(version.id)?.custom === true,
       installedFrom: local.vanilla.get(version.id)?.source,
       optifineAvailable: this.optifineCatalog.has(version.id),
       optifineVersions: (local.optifine.get(version.id) ?? []).map(({ id, source }) => ({ id, source }))
@@ -434,7 +433,7 @@ export class GameService {
         }
         this.status({ kind: 'installing', label: `${loader} kuruluyor`, detail: artifactVersion, progress: 55 })
         const workflow = createModernForgeInstallWorkflow({
-          id: `green-${loader}-${gameVersion}-${artifactVersion}`, minecraft: this.folder, minecraftVersion: gameVersion,
+          id: `pawbis-${loader}-${gameVersion}-${artifactVersion}`, minecraft: this.folder, minecraftVersion: gameVersion,
           installer, artifactVersion, java, installOptions: { inheritsFrom: gameVersion }
         })
         installedId = (await executeInstallWorkflow(workflow, runtime)).version
@@ -497,8 +496,7 @@ export class GameService {
 
   async javaRuntimes(): Promise<JavaRuntimeInfo[]> {    const candidates = new Set<string>()
     const selected = this.store.get().settings.javaPath    if (selected) candidates.add(selected)
-    for (const profile of this.store.allProfiles()) if (profile.javaPath) candidates.add(profile.javaPath)
-    for (const path of await getPotentialJavaLocations()) candidates.add(path)
+    for (const profile of this.store.allProfiles()) if (profile.javaPath) candidates.add(profile.javaPath)    for (const path of await getPotentialJavaLocations()) candidates.add(path)
     const javaRoot = join(this.store.dataPath, 'java')
     if (existsSync(javaRoot)) for (const entry of readdirSync(javaRoot, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue
@@ -741,14 +739,13 @@ export class GameService {
         gameProfile: { id: account.id, name: account.name },
         accessToken,
         userType: offlineAccount ? 'legacy' : undefined,
-        launcherName: 'Green Launcher',
-        launcherBrand: 'GreenLauncher',
+        launcherName: 'Pawbis Launcher',
+        launcherBrand: 'Pawbis Launcher',
         ...memory,
         resolution: { ...windowSize, fullscreen: profile.fullscreen === true },        ...(worldId !== undefined ? { quickPlaySingleplayer: worldId } : serverLaunchOptions(version.minecraftVersion || profile.versionId, serverAddress)),
         extraJVMArgs,        extraExecOption: { detached: state.settings.exitOnLaunch === true, windowsHide: true, ...(state.settings.exitOnLaunch ? { stdio: 'ignore' as const } : {}) }
       })
-      if (!process.pid) throw new Error('Oyun işlemi başlatılamadı.')
-      if (process.exitCode !== null || process.signalCode !== null) throw new Error(`Oyun başlatılırken kapandı (${process.exitCode ?? process.signalCode}).`)
+      if (!process.pid) throw new Error('Oyun işlemi başlatılamadı.')      if (process.exitCode !== null || process.signalCode !== null) throw new Error(`Oyun başlatılırken kapandı (${process.exitCode ?? process.signalCode}).`)
       const id = randomUUID()
       this.sessions.set(id, { id, pid: process.pid, profileId: profile.id, profileName: profile.name, accountId: account.id, accountName: account.name, versionId, loader: /optifine/i.test(versionId) ? 'optifine' : versionId === profile.modLoaderVersion ? profile.modLoader : undefined, startedAt: new Date().toISOString() })
       this.console.begin(this.sessions.get(id)!, accessToken ? [accessToken] : [])

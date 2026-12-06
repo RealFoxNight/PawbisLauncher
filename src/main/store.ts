@@ -151,7 +151,7 @@ export class LauncherStore {
 
   updateSettings(changes: Partial<LauncherSettings>): LauncherState {
     const settings = this.state.settings
-    if (changes.language && ['tr', 'en', 'de', 'fr', 'ru', 'pl'].includes(changes.language)) settings.language = changes.language
+    if (changes.language && ['tr', 'en', 'de', 'fr', 'ru', 'pl', 'fa'].includes(changes.language)) settings.language = changes.language
     if (typeof changes.javaPath === 'string') settings.javaPath = changes.javaPath.trim() && !this.isStandardMinecraftPath(changes.javaPath.trim()) ? changes.javaPath.trim() : ''
     if (changes.memoryMb !== undefined) settings.memoryMb = bounded(changes.memoryMb, settings.memoryMb, 1024, 32768)
     const defaults = defaultSettings()

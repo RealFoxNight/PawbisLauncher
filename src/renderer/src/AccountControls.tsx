@@ -169,7 +169,7 @@ export function AccountManager({ state, t, onState, onNotice, onClose, onOffline
       <button type="button" className="account-provider-button microsoft" disabled={!!pending} onClick={() => void run('microsoft', () => window.launcher.signIn())}><span className="account-provider-icon">{pending === 'microsoft' ? <LoaderCircle className="spin" size={20} /> : <MicrosoftMark />}</span><span><strong>{pending === 'microsoft' ? t('Giriş bekleniyor...') : t('Microsoft ile giriş yap')}</strong><small>{t('Minecraft: Java Edition hesabını bağla')}</small></span><ChevronRight size={17} /></button>
       <button type="button" className="account-provider-button" disabled={!!pending} onClick={onOffline}><span className="account-provider-icon"><WifiOff size={20} /></span><span><strong>{t('Çevrimdışı hesap ekle')}</strong><small>{t('Bir oyuncu adıyla yerel olarak oyna')}</small></span><Plus size={17} /></button>
     </div>
-    <p className="account-security-note"><ShieldCheck size={16} /><span>{t('Microsoft giriş penceresi açılır. E-posta ve şifreni orada girersin; Green Launcher şifreni saklamaz.')}</span></p>
+    <p className="account-security-note"><ShieldCheck size={16} /><span>{t('Microsoft giriş penceresi açılır. E-posta ve şifreni orada girersin; Pawbis Launcher şifreni saklamaz.')}</span></p>
   </AccountDialog>
 }
 

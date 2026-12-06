@@ -60,7 +60,7 @@ export class LauncherStore {
     settings.width = defaults.width
     settings.height = defaults.height
     if (settings.javaPath && this.isStandardMinecraftPath(settings.javaPath)) settings.javaPath = ''
-    if (!['tr', 'en', 'de', 'fr', 'ru', 'pl'].includes(settings.language)) settings.language = 'tr'
+    if (!['tr', 'en', 'de', 'fr', 'ru', 'pl', 'fa'].includes(settings.language)) settings.language = 'tr'
     delete settings.clientId
     settings.downloadSpeedLimitKiB = bounded(settings.downloadSpeedLimitKiB, 0, 0, 102400)
     settings.downloadConcurrency = bounded(settings.downloadConcurrency, 6, 1, 12)

@@ -100,11 +100,11 @@ export function LauncherUpdateDownload({ controls: { update, action }, language 
   const run = async (kind: 'download' | 'cancel' | 'install') => { setPending(true); try { await action(kind) } catch {} finally { setPending(false) } }
   const label = downloading ? 'Güncelleme indiriliyor...' : update.phase === 'error' ? 'Güncelleme indirilemedi' : 'Yeni bir güncelleme var'
   return <article className={`download-job launcher-update-job ${update.phase}`}>
-    <div className="download-job-identity"><span className="download-job-icon"><img src={launcherIcon} alt="" draggable={false}/></span><div className="download-job-title"><strong>Green Launcher · v{update.version}</strong><small>{t(label)}</small></div></div>
+    <div className="download-job-identity"><span className="download-job-icon"><img src={launcherIcon} alt="" draggable={false}/></span><div className="download-job-title"><strong>Pawbis Launcher · v{update.version}</strong><small>{t(label)}</small></div></div>
     <div className="download-job-transfer">
       <div className="download-job-metrics"><div><Gauge size={17}/><span><small>{t('Aktarım hızı')}</small><strong>{downloading && update.bytesPerSecond ? `${bytes(update.bytesPerSecond)}/sn` : '—'}</strong></span></div><div><TrendingUp size={17}/><span><small>{t('En Yüksek')}</small><strong>{update.peakBytesPerSecond ? `${bytes(update.peakBytesPerSecond)}/sn` : '—'}</strong></span></div><div><Clock3 size={17}/><span><small>{t('Kalan tahmini süre')}</small><strong>{time}</strong></span></div></div>
       <div className="download-job-progress-copy"><span>{t(label)}</span><strong>{update.total ? `${bytes(update.transferred ?? 0)} / ${bytes(update.total)}` : '—'}<em>{percent}%</em></strong></div>
-      <div className="download-job-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label="Green Launcher"><span style={{width:`${percent}%`}}/></div>
+      <div className="download-job-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label="Pawbis Launcher"><span style={{width:`${percent}%`}}/></div>
       {update.error && <p className="update-error" role="status">{t(updateErrorText(update))}</p>}
       <div className="download-job-bottom"><span/><div className="update-actions">{downloading ? <button onClick={()=>void run('cancel')}>{t('İndirmeyi iptal et')}</button> : <button className="update-primary" disabled={pending} onClick={()=>void run('download')}>{t(update.phase === 'error' ? 'Yeniden dene' : 'Güncellemeyi indir')}</button>}</div></div>
     </div>
